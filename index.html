@@ -2,7 +2,7 @@
 <html lang="es" style="background-color: #FFF8F0 !important;">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <meta name="color-scheme" content="light only">
   <title>Divertitenis - Sistema Oficial Integral</title>
   <style>
@@ -72,6 +72,13 @@
     .toast-text {display: flex; flex-direction: column; gap: 4px;}
     .toast-title {font-size: 12px; font-weight: 900; color: #64748B;}
     .toast-desc {font-size: 14px; font-weight: 800; color: #0F172A;}
+    
+    .btn-croquis {background: #0284C7; color: #FFFFFF; border: none; border-bottom: 4px solid #0369A1; border-radius: 10px; padding: 8px 14px; font-size: 12px; font-weight: 900; cursor: pointer; margin-top: 6px; margin-right: 6px;}
+    .btn-croquis:active {transform: scale(0.96);}
+    .croquis-modal-box {background: #FFFFFF; border: 5px solid #0284C7; border-radius: 22px; max-width: 95vw; width: 680px; max-height: 92vh; padding: 14px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto;}
+    .croquis-img-wrap {width: 100%; border-radius: 12px; overflow: hidden; border: 2px solid #CBD5E1; background: #F8FAFC; text-align: center;}
+    .croquis-img-wrap img {width: 100%; height: auto; display: block; object-fit: contain;}
+
     .btn-share {background: #128C7E; color: #FFFFFF; border: none; border-bottom: 4px solid #075E54; border-radius: 10px; padding: 8px 14px; font-size: 12px; font-weight: 900; cursor: pointer; margin-top: 6px;}
     .round-banner {background: #EFF6FF; border: 2px solid #BAE6FD; border-bottom: 4px solid var(--blue-accent); border-radius: 18px; padding: 14px 16px; margin-bottom: 12px;}
     .round-selector-row {display: flex; gap: 8px; align-items: center; margin-top: 8px;}
@@ -522,6 +529,25 @@
     </div>
   </div>
 
+
+  <!-- MODAL DE CROQUIS -->
+  <div class="modal-overlay" id="croquisModal" onclick="if(event.target===this) closeCroquisModal()">
+    <div class="croquis-modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <h3 id="croquisModalTitle" style="color: #0369A1; font-weight: 1000; font-size: 16px; margin:0;">🗺️ Croquis del Ejercicio</h3>
+        <button class="btn-close-modal" style="padding: 6px 12px; font-size: 12px;" onclick="closeCroquisModal()">✖ Cerrar</button>
+      </div>
+      <div class="croquis-img-wrap">
+        <img id="croquisModalImg" src="" alt="Croquis del ejercicio" onerror="this.style.display='none'; document.getElementById('croquisErrorMsg').style.display='block';">
+        <div id="croquisErrorMsg" style="display:none; padding: 20px; color: #991B1B; font-size: 13px; font-weight: 800; background: #FEF2F2;">
+          ⚠️ No se encontró la imagen del croquis.<br><br>
+          Asegurate de subir la carpeta <strong>croquis</strong> a tu repositorio de GitHub con los archivos <strong>Diapositiva2.JPG</strong> a <strong>Diapositiva21.JPG</strong>.
+        </div>
+      </div>
+      <p style="font-size: 11px; font-weight: 800; color: #64748B; text-align: center; margin: 0;">💡 Podés agrandar la imagen con los dos dedos en tu celular o tablet.</p>
+    </div>
+  </div>
+
   <script>
     // --- SISTEMA DE ALERTAS PERSONALIZADO ---
     window.showAlert = function(msg) {
@@ -689,6 +715,28 @@
 
     const database = {
       blanca: {
+        ejercicios_blanco: [
+          { id: "eb_1", kid: "1er Ejercicio: Cruzado a Cruzado", meta: "OBJ. Reconocimiento del reenvío de cruzado a cruzado", tech: "J1 lanza la pelota rodando por el suelo por los canales rojo y amarillo mientras por turnos J2, J3 y J4 rotan sin raqueta atrapándola y devolviéndola por el mismo canal.", pedagogy: "Var.: De izq. a der. | Con raqueta deteniendo y enviando | Con raqueta sin detenerla.", croquis: "croquis/Diapositiva2.JPG" },
+          { id: "eb_2", kid: "2do Ejercicio: Cruzado a Paralelo", meta: "OBJ. Reconocimiento del reenvío de cruzado a paralelo", tech: "J1 y J3 lanzan la pelota con la mano a los canales amarillo (paralelo) y rojo (cruzado) mientras J2 y J4 rotan con raqueta devolviendo por el mismo canal sin pararla.", pedagogy: "Var.: Regresión con manos o parándola | Ídem de izq. a der.", croquis: "croquis/Diapositiva3.JPG" },
+          { id: "eb_3", kid: "3er Ejercicio: Anticipación por Color", meta: "OBJ. Trabajos perceptivos, tono muscular y anticipación por color", tech: "El profe o J1 rueda una pelota hacia cualquier arco de conos de color; J2 sale corriendo para impedir que pase y dejarla entre las dos líneas del color correspondiente.", pedagogy: "Var. 1: Parándola | Var. 2: Directo | Var. 3: Cambiar sector | Var. 4: Gritar el color antes de la línea punteada.", croquis: "croquis/Diapositiva4.JPG" },
+          { id: "eb_4", kid: "4to Ejercicio: Dos Planos (Drive y Revés)", meta: "OBJ. Desplazamientos hacia los costados y reconocimiento de dos planos", tech: "Juegan al ras del piso de Drive y Revés intentando hacer gol entre los dos conos, diferenciando los dos planos. 1ro parando la pelota y luego enviándola con el mismo plano.", pedagogy: "Var.: 1ro parando la pelota de un plano y devolverla con el otro plano y viceversa.", croquis: "croquis/Diapositiva5.JPG" },
+          { id: "eb_5", kid: "5to Ejercicio: Dos Planos – 1 Arco", meta: "OBJ. Búsqueda y reconocimiento de los dos planos (Drive y Revés 1 arco)", tech: "Juegan al ras del piso intentando hacer gol entre los dos conos, cambiando el plano por cada golpe sin detenerla. No pueden pasar la línea punteada para golpear.", pedagogy: "Var.: Entre golpe y golpe tocar el cono más alejado o girar 360 grados.", croquis: "croquis/Diapositiva6.JPG" },
+          { id: "eb_6", kid: "6to Ejercicio: Generación de Espacios – 2 Arcos", meta: "OBJ. Búsqueda de generación de espacios (2 arcos)", tech: "Juegan al ras del piso intentando hacer gol entre los dos arcos hechos por 4 conos, cambiando el plano según el arco que defiendan. No vale el arco del medio; volver a la casa (medio) tras cada golpe.", pedagogy: "Var.: Vale el arco del medio.", croquis: "croquis/Diapositiva7.JPG" },
+          { id: "eb_7", kid: "7mo Ejercicio: Mayor Diagonal – 3 Arcos", meta: "OBJ. Generación de espacios y mayor diagonal (3 arcos)", tech: "Juegan al ras del piso buscando gol entre los arcos hechos por 4 conos más en diagonal, cambiando el plano según el arco que defiendan. Volver a la casa (medio) tras cada golpe.", pedagogy: "Var.: Vale el arco del medio.", croquis: "croquis/Diapositiva8.JPG" },
+          { id: "eb_8", kid: "8vo Ejercicio: Mayor Diagonal – 4 Arcos", meta: "OBJ. Generación de espacios y mayor diagonal (4 arcos)", tech: "Juegan al ras del piso buscando gol entre los 4 arcos hechos por 6 conos más en diagonal, cambiando el plano según el arco que defiendan. Volver a la casa (medio) tras cada golpe.", pedagogy: "Var.: Vale el arco del medio.", croquis: "croquis/Diapositiva9.JPG" },
+          { id: "eb_9", kid: "9no Ejercicio: Espacios Vacíos (Posición V)", meta: "OBJ. Búsqueda de los espacios vacíos", tech: "J2 está parado en la V en posición de alerta. J1 desde cualquier lugar tira la pelota al ras del suelo y J2 sale a pararla o golpearla antes de que pase la línea y continúa el punto.", pedagogy: "Var.: Variar las salidas de J2 (posición V izq. o der.) y el lugar de lanzamiento de J1.", croquis: "croquis/Diapositiva10.JPG" },
+          { id: "eb_10", kid: "10mo Ejercicio: Espacios Vacíos (Conos Rojo/Amarillo)", meta: "OBJ. Búsqueda de los espacios vacíos", tech: "J2 elige pararse detrás del cono rojo o amarillo en posición de alerta. J1 tira al ras del suelo y J2 sale en busca de la pelota para pararla antes de que pase la línea y viceversa.", pedagogy: "Var.: Variar las salidas de J2 (izq. o der.) y el lugar de lanzamiento de J1.", croquis: "croquis/Diapositiva11.JPG" },
+          { id: "eb_11", kid: "11mo Ejercicio: La Llevo, La Llevo y Ataco", meta: "OBJ. Control con desplazamientos y subida para golpe de ataque", tech: "Conducir la pelota al ras del suelo; al llegar a la línea punteada pegarle y volver a defender su arco. 1ro parándola y luego pegarle.", pedagogy: "2da: Mientras se mueve pegarle sin detenerse antes de la línea intentando meter gol en el arco rival.", croquis: "croquis/Diapositiva12.JPG" },
+          { id: "eb_12", kid: "12mo Ejercicio: Alternar Lejos / Cerca y Pasillo", meta: "OBJ. Control con desplazamientos laterales, adelante/atrás y ataque", tech: "Juegan de drive y revés (1 o 2 manos) con una línea a 2/3 de cancha: alternar un golpe desde lejos (detrás de la línea) y uno de cerca (al frente).", pedagogy: "Var.: Ambos a la vez | Sustituir la línea por un pasillo donde no se puede pegar de drive.", croquis: "croquis/Diapositiva13.JPG" },
+          { id: "eb_13", kid: "13vo Ejercicio: Desarrollo de un Punto (Conos)", meta: "OBJ. Práctica de Drive y Revés – Desarrollo de un punto", tech: "El jugador sale corriendo de una marca hacia una de las dos pelotas sobre los conos, se detiene y la golpea buscando gol al rival; luego corre hacia la otra y repite.", pedagogy: "Var. 1: Separar más los conos | Var. 2: Ubicar los conos a diferentes distancias del rival.", croquis: "croquis/Diapositiva14.JPG" },
+          { id: "eb_14", kid: "14vo Ejercicio: El Reenvío", meta: "OBJ. Práctica de Drive y Revés – Desarrollo de un punto", tech: "J1 tira al ras del suelo hacia el medio y J2 recibe y reenvía hacia los costados. Si el tiro es lento se permite avanzar para abrir más ángulos y luego se abre el punto.", pedagogy: "Dinámica: Una vez cada uno saca por el medio.", croquis: "croquis/Diapositiva15.JPG" },
+          { id: "eb_15", kid: "15vo Ejercicio: Adelantar Puntos de Contacto", meta: "OBJ. Adelantar los puntos de contacto", tech: "Jugando al ras del suelo, los jugadores no pueden entrar a la zona rayada (solo puede pasar la raqueta) y la pelota no puede ir a los callejones de dobles; se convierte gol atravesando el arco de conos.", pedagogy: "Foco: Impactar siempre delante del cuerpo sin invadir la zona rayada.", croquis: "croquis/Diapositiva16.JPG" },
+          { id: "eb_16", kid: "16vo Ejercicio: Juego del Doble Ping Pong", meta: "OBJ. Juego del doble Ping Pong", tech: "En parejas por el suelo, deben pegarle una vez cada uno (como dobles de ping pong). Punto perdido si un niño le pega dos veces seguidas.", pedagogy: "Var. 1: Solo revés (1 o 2 manos) o alternado | Var. 2: Mayor ruido en el impacto | Var. 3: Con o sin zona rayada.", croquis: "croquis/Diapositiva17.JPG" },
+          { id: "eb_17", kid: "17vo Ejercicio: El Túnel Doble Emboque", meta: "OBJ. Drive y Revés, lectura de trayectorias y reacción en oposición", tech: "Las parejas (J2-J4 y J1-J3) se combinan para golpear al arco contrario pasando la pelota por debajo de las piernas de su compañero central (túnel): si es gol vale doble puntaje.", pedagogy: "Var.: Los centrales pueden amagar el túnel para distraer; si pasa sin túnel vale 1 punto.", croquis: "croquis/Diapositiva18.JPG" },
+          { id: "eb_18", kid: "18vo Ejercicio: El Guardián del Penal", meta: "OBJ. Drive y Revés, lectura de trayectorias y velocidad de reacción", tech: "J1 golpea al ras del suelo hacia J2 evitando que J3 (al medio) la intercepte. Si J3 la atrapa, patea un penal a J1 o J2 (si hace gol suma 1 pto y cambia posición). Gol de J1 o J2 sin que J3 la atrape vale x2.", pedagogy: "Foco: Precisión en el pase rasante y reacción rápida del guardián.", croquis: "croquis/Diapositiva19.JPG" },
+          { id: "eb_19", kid: "19vo Ejercicio: Handball Tenis", meta: "OBJ. Práctica de lanzamiento para el saque", tech: "Usar pelotas de 8 o 9 cm de esponja. Tipo handball: Jugador A corre hasta la zona punteada y lanza con la mano; Jugador B con la raqueta sale a tapar ángulos y detenerla como un arquero.", pedagogy: "Foco: Coordinación de lanzamiento sobre el hombro y bloqueo con raqueta.", croquis: "croquis/Diapositiva20.JPG" },
+          { id: "eb_20", kid: "20mo Ejercicio: Iniciación en Saque", meta: "OBJ. Iniciación en saque – Búsqueda del dominio por encima de la cabeza", tech: "Enviar la pelota de plástico por encima de los hombros hacia los diferentes blancos (tipo saque de costado de fútbol) y luego el receptor la envía cambiando los roles.", pedagogy: "Foco: Precisión al tirar y controlar por encima de la cabeza.", croquis: "croquis/Diapositiva21.JPG" }
+        ],
         manip1: [
           { id: "m1_1", kid: "El Imán Aéreo Bimanual", meta: "Manipulación • Objetivo 1", tech: "Subact. 1.1: Arroja pelota por encima de cabeza, brazos semiflexionados, atrapa a 2 manos sin pique.", pedagogy: "Cálculo de suspensión y ajuste sin impacto brusco." },
           { id: "m1_2", kid: "Racha de 5 a 20 Continuas", meta: "Manipulación • Objetivo 1", tech: "Subact. 1.2: Proponerse arrojar y agarrar 5 veces continuas; logrado pasa a 10, 15 y 20.", pedagogy: "Concentración y consistencia en su propio eje." },
@@ -944,7 +992,7 @@
       const keys = Object.keys(database[currentStage] || {});
       keys.forEach(k => {
         const btn = document.createElement('button'); btn.className = 'filter-pill ' + (currentFilter === k ? 'active' : '');
-        btn.innerText = k.toUpperCase().replace(/_/g, ' '); btn.onclick = () => { currentFilter = k; renderFilters(); renderActivities(); };
+        btn.innerText = (k === 'ejercicios_blanco') ? '🎾 20 EJERCICIOS + CROQUIS' : k.toUpperCase().replace(/_/g, ' '); btn.onclick = () => { currentFilter = k; renderFilters(); renderActivities(); };
         grid.appendChild(btn);
       });
     }
@@ -1194,6 +1242,20 @@
        });
     }
 
+
+    window.openCroquisModal = function(imgPath, title) {
+      document.getElementById('croquisModalTitle').innerText = '🗺️ ' + title;
+      const img = document.getElementById('croquisModalImg');
+      const err = document.getElementById('croquisErrorMsg');
+      err.style.display = 'none';
+      img.style.display = 'block';
+      img.src = imgPath;
+      document.getElementById('croquisModal').style.display = 'flex';
+    };
+    window.closeCroquisModal = function() {
+      document.getElementById('croquisModal').style.display = 'none';
+    };
+
     function renderActivities() {
       const list = document.getElementById('activitiesList'); list.innerHTML = '';
       const items = (database[currentStage] || {})[currentFilter] || [];
@@ -1233,7 +1295,10 @@
           <div class="act-meta">${item.meta}</div>
           <div class="act-tech">${item.tech}</div>
           <div class="act-pedagogy">${item.pedagogy || ''}</div>
-          ${state > 0 && currentMode === 'profe' ? `<button class="btn-share" onclick="notifyFamily('${st.name}', '${item.kid}',${state})">📲 Avisar</button>` : ''}
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;">
+            ${item.croquis ? `<button class="btn-croquis" onclick="openCroquisModal('${item.croquis}', '${item.kid.replace(/'/g, "\\'")}')">🗺️ Ver croquis</button>` : ''}
+            ${state > 0 && currentMode === 'profe' ? `<button class="btn-share" onclick="notifyFamily('${st.name}', '${item.kid.replace(/'/g, "\\'")}',${state})">📲 Avisar</button>` : ''}
+          </div>
         `;
 
         row.appendChild(btnCheck); row.appendChild(content); list.appendChild(row);
@@ -1261,6 +1326,15 @@
       if(lbl) lbl.innerText = `🃏 ${count} Cartas`;
     }
 
+    function saveNavalState() {
+      try {
+        const mode = document.getElementById('navalGrid').value;
+        const p1 = Array.from(document.querySelectorAll('#gridP1 .n-cell')).map(c => c.classList.contains('ship') ? 'ship' : c.classList.contains('hit') ? 'hit' : '');
+        const p2 = Array.from(document.querySelectorAll('#gridP2 .n-cell')).map(c => c.classList.contains('ship') ? 'ship' : c.classList.contains('hit') ? 'hit' : '');
+        localStorage.setItem('dt_naval_state_v1', JSON.stringify({ mode, p1, p2 }));
+      } catch(e) {}
+    }
+
     window.toggleNavalCell = function(el) {
       if(currentMode === 'family') return;
       if (!el.classList.contains('ship') && !el.classList.contains('hit')) {
@@ -1280,6 +1354,7 @@
           el.style.backgroundColor = '#FFFFFF';
           el.style.borderColor = '#94A3B8';
       }
+      saveNavalState();
     };
 
     function dibujarBatallaNaval() {
@@ -1307,9 +1382,20 @@
       
       g1.innerHTML = ''; g2.innerHTML = '';
 
+      let savedNaval = null;
+      try { savedNaval = JSON.parse(localStorage.getItem('dt_naval_state_v1')); } catch(e) {}
+      const applySaved = savedNaval && savedNaval.mode === mode && savedNaval.p1 && savedNaval.p1.length === blocks;
+
       for(let i=0; i<blocks; i++) {
-         g1.innerHTML += `<div class="n-cell" onclick="toggleNavalCell(this)"></div>`;
-         g2.innerHTML += `<div class="n-cell" onclick="toggleNavalCell(this)"></div>`;
+         const st1 = applySaved ? savedNaval.p1[i] : '';
+         const st2 = applySaved ? savedNaval.p2[i] : '';
+         const mkCell = (st) => {
+           if (st === 'ship') return `<div class="n-cell ship" style="background-color:#BAE6FD; border-color:#0284C7;" onclick="toggleNavalCell(this)">🚢</div>`;
+           if (st === 'hit') return `<div class="n-cell hit" style="background-color:#1E293B; border-color:#0F172A;" onclick="toggleNavalCell(this)">💥</div>`;
+           return `<div class="n-cell" onclick="toggleNavalCell(this)"></div>`;
+         };
+         g1.innerHTML += mkCell(st1);
+         g2.innerHTML += mkCell(st2);
       }
       populateNavalSelects();
     }
@@ -1349,6 +1435,7 @@
       renderClasificaciones();
       
       showAlert(`🎉 ¡Batalla Naval Ganada!\n\nEquipo ganador: ${ganadores.join(', ')}\nCada jugador suma ${reward} ESTRELLAS extra en nivel ${nivelTorneo.toUpperCase()}.`);
+      try { localStorage.removeItem('dt_naval_state_v1'); } catch(e) {}
       dibujarBatallaNaval();
     }
 
