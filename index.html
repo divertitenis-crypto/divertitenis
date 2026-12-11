@@ -202,7 +202,7 @@
   <div class="app-container">
     <header class="app-header">
       <div class="logo-frame">
-        <img src="https://i.postimg.cc/vTMhkSR4/logo.png" alt="Divertitenis Oficial" style="width: 100%; height: auto; display: block; object-fit: contain;">
+        <img src="logo.png" alt="Divertitenis Oficial" style="width: 100%; height: auto; display: block; object-fit: contain;">
       </div>
       <!-- BOTÓN AMARILLO GIGANTE PARA EL MODO OSCURO TERCO -->
       <button onclick="forzarColorClaro()" style="margin-top: 14px; background: #FACC15; color: #713F12; border: 2px solid #EAB308; border-bottom: 4px solid #CA8A04; padding: 10px 18px; border-radius: 14px; font-weight: 900; font-size: 14px; cursor: pointer; width: 100%; max-width: 300px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">☀️ TOCAR AQUÍ SI SE VE NEGRO</button>
@@ -1145,6 +1145,24 @@
       updateTotalsDisplay();
     };
 
+    window.fixManualImg = function(img) {
+      let t = parseInt(img.getAttribute('data-try') || '0', 10);
+      let orig = img.getAttribute('data-orig') || '';
+      if (t === 0) {
+        img.setAttribute('data-try', '1');
+        // Probar agregando o quitando espacio antes de .JPG/.jpg
+        let alt = orig.includes(' .JPG') ? orig.replace(' .JPG', '.JPG') : orig.replace('.JPG', ' .JPG');
+        img.src = encodeURI(alt);
+      } else if (t === 1) {
+        img.setAttribute('data-try', '2');
+        let alt2 = orig.endsWith('.JPG') ? orig.replace(/\.JPG$/, '.jpg') : orig.replace(/\.jpg$/, '.JPG');
+        img.src = encodeURI(alt2);
+      } else {
+        img.onerror = null;
+        img.src = 'https://placehold.co/600x250/FEE2E2/991B1B?text=Falta+Imagen+en+GitHub';
+      }
+    };
+
     function renderManual() {
        const list = document.getElementById('manualContentList');
        list.innerHTML = '';
@@ -1158,31 +1176,31 @@
        ensureStudentData(st);
        
        const manualImages = {
-           "drive_5": "https://i.postimg.cc/fL9Qw8dQ/Diapositiva2.jpg",
-           "drive_4": "https://i.postimg.cc/kGxQdRvb/cont-1-drive-nivel-4-1-2-3-4-5.jpg",
-           "drive_3": "https://i.postimg.cc/GthLbZkj/cont-1-Drive-nivel-3-1-2-3-4-5-6-7.jpg",
-           "drive_2": "https://i.postimg.cc/7L3w0xXq/cont-1-drive-nivel-2-1-2-3-4-5-6-7.jpg",
-           "drive_1": "https://i.postimg.cc/52vVWxhF/cont-1-drive-nivel-1-1-2-3-4-5-6-7.jpg",
-           "reves_5": "https://i.postimg.cc/Xqg68DcV/cont-2-Reves-nivel-5-1-2-3-4-5.jpg",
-           "reves_4": "https://i.postimg.cc/jCVnH2Xg/Cont-2-Reves-nivel-4-1-2-3.jpg",
-           "reves_3": "https://i.postimg.cc/pd0ZDQFb/Cont-2-Reves-Nivel-3-1-2-3.jpg",
-           "reves_2": "https://i.postimg.cc/hPF0bth6/Cont-2-Reves-nivel-2-1-2-3-4-5-6.jpg",
-           "reves_1": "https://i.postimg.cc/jjj6dWkZ/cont-2-Reves-nivel-1-1-2-3-4-5-6-7.jpg",
-           "volea_5": "https://i.postimg.cc/kMWSCFgd/cont-3-Voleas-nivel-5-1-2-3.jpg",
-           "volea_4": "https://i.postimg.cc/P5VpyS2R/Cont-3-Voleas-Nivel-4-1-2.jpg",
-           "volea_3": "https://i.postimg.cc/CMCRXhcp/cont-3-voleas-nivel-3-1-2-3.jpg",
-           "volea_2": "https://i.postimg.cc/DZrw96dB/Cont-3-nivel-2-1-2-3-4-5.jpg",
-           "volea_1": "https://i.postimg.cc/sDDgLpBn/cont-3-Voleas-Nivel-1-1-2-3.jpg",
-           "smash_5": "https://i.postimg.cc/ZR7M5tcY/Cont-4-smash-nivel-5-1-2-3-4.jpg",
-           "smash_4": "https://i.postimg.cc/5tpPsdDB/Cont-4-Smash-Nivel-4-1-2-3.jpg",
-           "smash_3": "https://i.postimg.cc/d0WbLysb/Cont-4-Smash-nivel-3-1-2-3.jpg",
-           "smash_2": "https://i.postimg.cc/ryRBwsvP/Cont-4-Smash-Nivel-2-1-2-3.jpg",
-           "smash_1": "https://i.postimg.cc/mgjq5HHV/Cont-4-Smash-Nivel-1-1-2-3-4-5-6-7.jpg",
-           "saque_5": "https://i.postimg.cc/ZKMjBxps/Cont-5-Saque-nivel-5-1-2-3-4.jpg",
-           "saque_4": "https://i.postimg.cc/FznbShdD/Cont-5-Saque-Nivel-4-1-2-3-4-5.jpg",
-           "saque_3": "https://i.postimg.cc/bvJmsVF6/Cont-5-Saque-Nivel-3-1-2-3-4-5-6.jpg",
-           "saque_2": "https://i.postimg.cc/CxWRqzv0/Cont-5-Saque-nivel-2-1-2-3.jpg",
-           "saque_1": "https://i.postimg.cc/63B5rRC5/Cont-5-Saque-nivel-1-1-2-3-4-5-6-7-8.jpg"
+           "drive_5": "cont 1 drive nivel 5 1.2.3.JPG",
+           "drive_4": "cont 1 drive nivel 4 1.2.3.4.5.JPG",
+           "drive_3": "cont.1 Drive nivel 3 1.2.3.4.5.6.7.JPG",
+           "drive_2": "cont 1 drive nivel 2 1.2.3.4.5.6.7.JPG",
+           "drive_1": "cont 1 drive nivel 1 1.2.3.4.5.6.7.JPG",
+           "reves_5": "cont 2 Reves nivel 5 1.2.3.4.5.JPG",
+           "reves_4": "Cont 2 Reves nivel 4 1.2.3.JPG",
+           "reves_3": "Cont 2 Reves Nivel 3 1.2.3.JPG",
+           "reves_2": "Cont 2 Reves nivel 2 1.2.3.4.5.6.JPG",
+           "reves_1": "cont 2 Reves nivel 1 1.2.3.4.5.6.7.JPG",
+           "volea_5": "cont 3 Voleas nivel 5 1.2.3.JPG",
+           "volea_4": "Cont 3 Voleas Nivel 4 1.2.JPG",
+           "volea_3": "cont 3 voleas nivel 3 1.2.3.JPG",
+           "volea_2": "Cont 3 nivel 2 1.2.3.4.5 .JPG",
+           "volea_1": "cont 3 Voleas Nivel 1 1.2.3.JPG",
+           "smash_5": "Cont. 4 smash nivel 5 1.2.3.4.JPG",
+           "smash_4": "Cont. 4 Smash Nivel 4 1.2.3.JPG",
+           "smash_3": "Cont 4 Smash nivel 3 1.2.3..JPG",
+           "smash_2": "Cont 4 Smash Nivel 2 1.2.3.JPG",
+           "smash_1": "Cont 4 Smash Nivel 1 1.2.3.4.5.6.7 .JPG",
+           "saque_5": "Cont. 5 Saque nivel 5 1.2.3.4.JPG",
+           "saque_4": "Cont. 5 Saque Nivel 4 1.2.3.4.5.JPG",
+           "saque_3": "Cont 5 Saque Nivel 3 1.2.3.4.5.6.JPG",
+           "saque_2": "Cont 5 Saque nivel 2 1.2.3.jpg",
+           "saque_1": "Cont 5 Saque nivel 1 1.2.3.4.5.6.7.8 .JPG"
        };
 
        let imgKey = `${currentManualStroke}_${currentManualLevel}`;
@@ -1190,7 +1208,7 @@
        
        list.innerHTML += `
           <div style="width: 100%; border-radius: 12px; overflow: hidden; border: 3px solid #CBD5E1; background: #FFFFFF; margin-bottom: 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
-             <img src="${imgSrc}" alt="Foto Técnica" style="width: 100%; height: auto; display: block; object-fit: cover;" onerror="this.src='https://placehold.co/600x250/FEE2E2/991B1B?text=Falta+Imagen'">
+             <img src="${encodeURI(imgSrc)}" data-orig="${imgSrc}" data-try="0" alt="Foto Técnica" style="width: 100%; height: auto; display: block; object-fit: cover;" onerror="fixManualImg(this)">
           </div>
        `;
 
