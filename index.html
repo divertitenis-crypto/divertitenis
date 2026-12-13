@@ -213,6 +213,11 @@
       border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 800;
       display: none;
     }
+        #familyBanner {
+      display: none; width: 100%; max-width: 850px; background: #EFF6FF;
+      border: 2px solid #38BDF8; color: #0369A1; font-size: 12px; font-weight: 900;
+      text-align: center; padding: 8px 14px; border-radius: 14px; margin-bottom: 10px;
+    }
     #demoBanner {
       display: none; width: 100%; max-width: 850px; background: #FEF3C7;
       border: 2px solid #F59E0B; color: #92400E; font-size: 12px; font-weight: 900;
@@ -244,6 +249,7 @@
 
   <!-- CARTEL DISCRETO SOLO PARA MODO DEMO -->
   <div id="demoBanner"></div>
+  <div id="familyBanner">🔒 MODO FAMILIA ACTIVO (Solo Lectura) — Podés recorrer todas las secciones sin modificar datos.</div>
 
   <div id="notification-container" class="notification-container"></div>
 
@@ -303,11 +309,14 @@
 
     <!-- BOTONERA WARMUPS / CARTAS -->
     <div class="warmup-bar" id="masterWarmupBar" style="gap: 8px; flex-wrap: wrap;">
-      <button class="warmup-master-btn" id="btnWarmupMaster" style="flex: 1 1 340px;" onclick="toggleWarmupView()">
-        <span>🔥 BANCO DE ENTRADAS EN CALOR</span>
+      <button class="warmup-master-btn" id="btnWarmupMaster" style="flex: 1 1 220px;" onclick="toggleWarmupView()">
+        <span>🔥 ENTRADAS EN CALOR</span>
       </button>
-      <button class="warmup-master-btn" id="btnCardsMaster" style="flex: 1 1 260px; background: #F5F3FF; border-color: #DDD6FE; border-bottom: 4px solid #6D28D9; color: #6D28D9;" onclick="toggleCardsView()">
-        <span id="txtAlbumMazo">🎴 MAZO DE CARTAS EXTREMAS</span>
+      <button class="warmup-master-btn" id="btnEjerciciosMaster" style="flex: 1 1 220px; background: #E0F2FE; border-color: #7DD3FC; border-bottom: 4px solid #0284C7; color: #0369A1;" onclick="toggleEjerciciosView()">
+        <span id="txtBtnEjercicios">🎾 EJERCICIOS + CROQUIS (⚪)</span>
+      </button>
+      <button class="warmup-master-btn" id="btnCardsMaster" style="flex: 1 1 220px; background: #F5F3FF; border-color: #DDD6FE; border-bottom: 4px solid #6D28D9; color: #6D28D9;" onclick="toggleCardsView()">
+        <span id="txtAlbumMazo">🎴 CARTAS EXTREMAS (⚪)</span>
       </button>
     </div>
 
@@ -429,6 +438,13 @@
 
         <div id="manualContentList"></div>
 
+      </div>
+    </div>
+
+    <div class="screen-content" id="viewEjercicios" style="display: none;">
+      <div class="card-3d" style="border-color: #7DD3FC; border-bottom-color: #0284C7;">
+        <div class="card-title" id="ejerciciosSectionTitle" style="color: #0369A1;">🎾 EJERCICIOS + CROQUIS — ⚪ Blanca</div>
+        <div id="ejerciciosList"></div>
       </div>
     </div>
 
@@ -717,7 +733,7 @@
 
     window.onerror = function(msg, url, lineNo) { showAlert("⚠️ ALERTA DIVERTITENIS ⚠️\nError línea: " + lineNo + "\n" + msg); return false; };
 
-    let currentMode = 'profe', currentStage = 'blanca', currentFilter = 'manip1', activeStudent = 'Ayson';
+    let currentMode = 'profe', isFamilyMode = false, currentStage = 'blanca', currentFilter = 'manip1', activeStudent = 'Ayson';
     let activeWarmupKey = 'ec1', isGroupRoundMode = false, currentRoundDrillId = 'm1_1', retoDelDiaId = 'm1_6', activeCardFilter = 'all';
 
     let currentManualStroke = 'drive';
@@ -772,12 +788,14 @@
     }
 
     window.clickCocarda = function(itemId) {
-      if (currentMode === 'family') return showAlert("🔒 Modo Familia Activado: El celular está en Modo de Solo Lectura. No se pueden modificar estadísticas.");
+      if (isFamilyMode) return showAlert("🔒 Modo Familia Activado: El celular está en Modo de Solo Lectura. No se pueden modificar estadísticas.");
       const st = students[activeStudent]; ensureStudentData(st);
       let val = st.skillLevels[itemId] || 0; val = (val + 1) % 4; st.skillLevels[itemId] = val;
       let mul = (st.streak >= 3) ? 2 : 1; if (itemId === retoDelDiaId) mul *= 2;
       if (val === 3 && mul > 1) { st.bonusStars = (st.bonusStars || 0) + (mul - 1); showAlert('¡Combo Fuego x' + mul + '!'); }
-      saveState(); renderActivities();
+      saveState();
+      renderActivities();
+      if (document.getElementById('viewEjercicios').style.display !== 'none') renderEjercicios();
     };
 
     const tiendaDB = {
@@ -858,9 +876,17 @@
       ec13: { title: "EC #13 – Zumbido: Lanzamiento dinámico sobre la cabeza", items: [ { letter: "A", desc: "Trabajo en parejas con uno lanzando y el otro atrapando para simular sacar y devolver. Empiece la pelota a la altura del hombro y láncela al otro lado garantizando que pique en el cuadro de saque." }, { letter: "B", desc: "... luego tiran lo más alto posible (hacia el cielo, etc). El compañero la agarra y lanza hacia atrás." }, { letter: "C", desc: "... luego pelota en el suelo detrás del jugador, posición preparado, gira hacia atrás, toma la pelota y lanza como acción de tirar la piedra a la orden del profesor." }, { letter: "D", desc: "... luego comenzar con la pelota y la otra mano para lanzar como acción de saque" }, { letter: "E", desc: "... lanzar a dos objetivos diferentes: uno a la izquierda y uno a la derecha sobre el fondo de pista" }, { letter: "F", desc: ".. tirar en dos blancos diferentes: uno corto y uno profundo" }, { letter: "G", desc: ".. juego de lanzar y atrapar por encima del hombro. Contar cuántos pases exitosos completan y retroceder distancia si tienen éxito." }, { letter: "H", desc: ".. juego de lanzar y atrapar tipo tenis sobre cuadros de saque, siempre iniciando por encima del hombro." }, { letter: "I", desc: "... desde preparado, correr adelante hasta una línea y tirar lo más lejos posible; correr atrás hasta una línea y tirar." }, { letter: "J", desc: "... correr y recoger una pelota desde el suelo y tirarla mientras sigue en movimiento" } ] }
     };
 
-    const database = {
-      blanca: {
-        ejercicios_blanco: [
+    const stageMeta = {
+      blanca: { label: "⚪ Blanca", icon: "⚪" },
+      celeste: { label: "🩵 Celeste", icon: "🩵" },
+      roja: { label: "🔴 Roja", icon: "🔴" },
+      naranja: { label: "🟠 Naranja", icon: "🟠" },
+      verde: { label: "🟢 Verde", icon: "🟢" },
+      amarilla: { label: "🟡 Amarilla", icon: "🟡" }
+    };
+
+    const ejerciciosByStage = {
+      blanca: [
           { id: "eb_1", kid: "1er Ejercicio: Cruzado a Cruzado", meta: "OBJ. Reconocimiento del reenvío de cruzado a cruzado", tech: "J1 lanza la pelota rodando por el suelo por los canales rojo y amarillo mientras por turnos J2, J3 y J4 rotan sin raqueta atrapándola y devolviéndola por el mismo canal.", pedagogy: "Var.: De izq. a der. | Con raqueta deteniendo y enviando | Con raqueta sin detenerla.", croquis: "Diapositiva2.JPG" },
           { id: "eb_2", kid: "2do Ejercicio: Cruzado a Paralelo", meta: "OBJ. Reconocimiento del reenvío de cruzado a paralelo", tech: "J1 y J3 lanzan la pelota con la mano a los canales amarillo (paralelo) y rojo (cruzado) mientras J2 y J4 rotan con raqueta devolviendo por el mismo canal sin pararla.", pedagogy: "Var.: Regresión con manos o parándola | Ídem de izq. a der.", croquis: "Diapositiva3.JPG" },
           { id: "eb_3", kid: "3er Ejercicio: Anticipación por Color", meta: "OBJ. Trabajos perceptivos, tono muscular y anticipación por color", tech: "El profe o J1 rueda una pelota hacia cualquier arco de conos de color; J2 sale corriendo para impedir que pase y dejarla entre las dos líneas del color correspondiente.", pedagogy: "Var. 1: Parándola | Var. 2: Directo | Var. 3: Cambiar sector | Var. 4: Gritar el color antes de la línea punteada.", croquis: "Diapositiva4.JPG" },
@@ -881,7 +907,16 @@
           { id: "eb_18", kid: "18vo Ejercicio: El Guardián del Penal", meta: "OBJ. Drive y Revés, lectura de trayectorias y velocidad de reacción", tech: "J1 golpea al ras del suelo hacia J2 evitando que J3 (al medio) la intercepte. Si J3 la atrapa, patea un penal a J1 o J2 (si hace gol suma 1 pto y cambia posición). Gol de J1 o J2 sin que J3 la atrape vale x2.", pedagogy: "Foco: Precisión en el pase rasante y reacción rápida del guardián.", croquis: "Diapositiva19.JPG" },
           { id: "eb_19", kid: "19vo Ejercicio: Handball Tenis", meta: "OBJ. Práctica de lanzamiento para el saque", tech: "Usar pelotas de 8 o 9 cm de esponja. Tipo handball: Jugador A corre hasta la zona punteada y lanza con la mano; Jugador B con la raqueta sale a tapar ángulos y detenerla como un arquero.", pedagogy: "Foco: Coordinación de lanzamiento sobre el hombro y bloqueo con raqueta.", croquis: "Diapositiva20.JPG" },
           { id: "eb_20", kid: "20mo Ejercicio: Iniciación en Saque", meta: "OBJ. Iniciación en saque – Búsqueda del dominio por encima de la cabeza", tech: "Enviar la pelota de plástico por encima de los hombros hacia los diferentes blancos (tipo saque de costado de fútbol) y luego el receptor la envía cambiando los roles.", pedagogy: "Foco: Precisión al tirar y controlar por encima de la cabeza.", croquis: "Diapositiva21.JPG" }
-        ],
+      ],
+      celeste: [],
+      roja: [],
+      naranja: [],
+      verde: [],
+      amarilla: []
+    };
+
+    const database = {
+      blanca: {
         manip1: [
           { id: "m1_1", kid: "El Imán Aéreo Bimanual", meta: "Manipulación • Objetivo 1", tech: "Subact. 1.1: Arroja pelota por encima de cabeza, brazos semiflexionados, atrapa a 2 manos sin pique.", pedagogy: "Cálculo de suspensión y ajuste sin impacto brusco." },
           { id: "m1_2", kid: "Racha de 5 a 20 Continuas", meta: "Manipulación • Objetivo 1", tech: "Subact. 1.2: Proponerse arrojar y agarrar 5 veces continuas; logrado pasa a 10, 15 y 20.", pedagogy: "Concentración y consistencia en su propio eje." },
@@ -1092,6 +1127,15 @@
       { id: "xxs5_6", level: "XXS 5", name: "No la quiero!!", rule: "Cancela de inmediato el efecto de una carta de tu elección.", that: "Poseedor", who: "En cualquier momento", when: "Anulación", icon: "🚫" }
     ];
 
+    const cardsByStage = {
+      blanca: extremeCardsDB,
+      celeste: [],
+      roja: [],
+      naranja: [],
+      verde: [],
+      amarilla: []
+    };
+
     function initStudentSelector() {
       const select = document.getElementById('selectStudent');
       if(!select) return;
@@ -1110,26 +1154,44 @@
     }
 
     function addStreak() {
-      if(currentMode === 'family') return showAlert("🔒 Modo Familia Activado.");
+      if(isFamilyMode) return showAlert("🔒 Modo Familia Activado.");
       students[activeStudent].streak = (students[activeStudent].streak || 0) + 1;
       saveState(); initStudentSelector(); renderActivities();
       showAlert(`¡Racha aumentada! Asistencias seguidas de ${students[activeStudent].name}: ${students[activeStudent].streak}`);
     }
 
+    function updateStageButtonsUI() {
+      const meta = stageMeta[currentStage] || { label: currentStage, icon: "🎾" };
+      const btnEj = document.getElementById('txtBtnEjercicios');
+      const btnCa = document.getElementById('txtAlbumMazo');
+      if (btnEj) btnEj.innerText = `🎾 EJERCICIOS + CROQUIS (${meta.icon})`;
+      if (btnCa) btnCa.innerText = `🎴 CARTAS EXTREMAS (${meta.icon})`;
+    }
+
     function setStage(stageKey, title, btnId) {
+      const wasInEjercicios = document.getElementById('viewEjercicios').style.display !== 'none';
+      const wasInCards = document.getElementById('viewCards').style.display !== 'none';
       currentStage = stageKey;
-      document.querySelectorAll('.screen-content').forEach(el => el.style.display = 'none');
-      document.getElementById('viewTechnical').style.display = 'flex';
-      
+
       document.querySelectorAll('.stage-badge').forEach(b => b.classList.remove('active'));
       if (btnId) {
          let btn = document.getElementById(btnId);
          if(btn) btn.classList.add('active');
       }
-      
+
       document.getElementById('currentStageText').innerText = title;
+      updateStageButtonsUI();
       currentFilter = Object.keys(database[stageKey] || {})[0] || '';
-      renderFilters(); renderActivities();
+
+      if (wasInEjercicios) {
+        renderEjercicios();
+      } else if (wasInCards) {
+        renderCardsGrid();
+      } else {
+        document.querySelectorAll('.screen-content').forEach(el => el.style.display = 'none');
+        document.getElementById('viewTechnical').style.display = 'flex';
+        renderFilters(); renderActivities();
+      }
     }
 
     function renderFilters() {
@@ -1230,7 +1292,7 @@
     }
 
     function awardHonorBadge(pillarId, pillarTitle, currentLevel) {
-        if (currentMode === 'family') return showAlert("🔒 Modo Familia Activado: Los padres solo pueden observar el Escudo de Honor.");
+        if (isFamilyMode) return showAlert("🔒 Modo Familia Activado: Los padres solo pueden observar el Escudo de Honor.");
         let btnArea = document.getElementById('customAlertBtnArea');
         let nextLvlName = currentLevel === 0 ? 'BRONCE (Rojo)' : currentLevel === 1 ? 'PLATA (Naranja)' : 'ORO (Verde)';
         let msg = `Opciones para ${pillarTitle}:\n(Nivel actual: ${currentLevel})`;
@@ -1273,7 +1335,7 @@
     }
 
     window.clickCocardaManual = function(itemId) {
-      if (currentMode === 'family') return showAlert("🔒 Modo Familia Activado: El celular está en Modo de Solo Lectura. No se pueden modificar estadísticas.");
+      if (isFamilyMode) return showAlert("🔒 Modo Familia Activado: El celular está en Modo de Solo Lectura. No se pueden modificar estadísticas.");
       const st = students[activeStudent]; ensureStudentData(st);
       let val = st.skillLevels[itemId] || 0; 
       val = (val + 1) % 4; 
@@ -1396,7 +1458,7 @@
                 <span class="act-xp" style="${isDone ? 'background:#10B981; color:white; border-color:#059669;' : ''}">${multiplicador} 🌟</span>
               </div>
               <div class="act-tech" style="font-size: 13.5px; font-weight: 800; color: #1E293B; margin-top: 6px;">${txt}</div>
-              ${state > 0 && currentMode === 'profe' ? `<button class="btn-share" onclick="notifyFamily('${st.name}', '${txt.replace(/'/g, "\\'")}',${state})">📲 Avisar a familia</button>` : ''}
+              ${state > 0 && !isFamilyMode ? `<button class="btn-share" onclick="notifyFamily('${st.name}', '${txt.replace(/'/g, "\\'")}',${state})">📲 Avisar a familia</button>` : ''}
            `;
 
            row.appendChild(btnCheck); 
@@ -1460,7 +1522,7 @@
           <div class="act-pedagogy">${item.pedagogy || ''}</div>
           <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;">
             ${item.croquis ? `<button class="btn-croquis" onclick="openCroquisModal('${item.croquis}', '${item.kid.replace(/'/g, "\\'")}')">🗺️ Ver croquis</button>` : ''}
-            ${state > 0 && currentMode === 'profe' ? `<button class="btn-share" onclick="notifyFamily('${st.name}', '${item.kid.replace(/'/g, "\\'")}',${state})">📲 Avisar</button>` : ''}
+            ${state > 0 && !isFamilyMode ? `<button class="btn-share" onclick="notifyFamily('${st.name}', '${item.kid.replace(/'/g, "\\'")}',${state})">📲 Avisar</button>` : ''}
           </div>
         `;
 
@@ -1479,6 +1541,7 @@
       if (document.getElementById('viewCards').style.display !== 'none') setCardFilter('inventory');
       if (document.getElementById('viewValores').style.display !== 'none') renderHonorShield();
       if (document.getElementById('viewManual').style.display !== 'none') renderManual();
+      if (document.getElementById('viewEjercicios').style.display !== 'none') renderEjercicios();
     }
 
     function updateCardCount() {
@@ -1499,7 +1562,7 @@
     }
 
     window.toggleNavalCell = function(el) {
-      if(currentMode === 'family') return;
+      if(isFamilyMode) return;
       if (!el.classList.contains('ship') && !el.classList.contains('hit')) {
           el.classList.add('ship');
           el.innerHTML = '🚢';
@@ -1576,7 +1639,7 @@
     }
 
     window.winNaval = function(teamNum) {
-      if (currentMode === 'family') return showAlert("🔒 Modo Familia Activado.");
+      if (isFamilyMode) return showAlert("🔒 Modo Familia Activado.");
       const listId = teamNum === 1 ? 'team1List' : 'team2List';
       const checkboxes = document.querySelectorAll(`#${listId} input:checked`);
       
@@ -1645,6 +1708,86 @@
       });
     }
 
+    window.toggleEjerciciosView = function() {
+      document.querySelectorAll('.screen-content').forEach(el => el.style.display = 'none');
+      document.getElementById('viewEjercicios').style.display = 'flex';
+      renderEjercicios();
+    };
+
+    function renderEjercicios() {
+      const meta = stageMeta[currentStage] || { label: currentStage, icon: "🎾" };
+      const titleEl = document.getElementById('ejerciciosSectionTitle');
+      if (titleEl) titleEl.innerText = `🎾 EJERCICIOS + CROQUIS — ${meta.label}`;
+      const list = document.getElementById('ejerciciosList');
+      list.innerHTML = '';
+      const items = ejerciciosByStage[currentStage] || [];
+      const st = students[activeStudent];
+      if (!st) return;
+      ensureStudentData(st);
+
+      if (items.length === 0) {
+        list.innerHTML = `
+          <div style="text-align:center; padding:28px 16px; background:#F8FAFC; border:2px dashed #CBD5E1; border-radius:16px; color:#475569;">
+            <div style="font-size:34px; margin-bottom:8px;">${meta.icon}</div>
+            <div style="font-size:15px; font-weight:900; color:#0F172A; margin-bottom:6px;">Ejercicios y Croquis de Nivel ${meta.label}</div>
+            <p style="font-size:12.5px; font-weight:700; color:#64748B; max-width:420px; margin:0 auto;">
+              Espacio preparado para cargar los ejercicios y croquis de este nivel. Actualmente el banco completo de 20 ejercicios con croquis está activo en <strong>⚪ Blanca</strong>.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      items.forEach(item => {
+        let state = st.skillLevels[item.id] || 0;
+        let isDone = (state === 3);
+        let multiplicador = (st.streak >= 3) ? 2 : 1;
+
+        const bgColors = ['#F8FAFC', '#EF4444', '#EAB308', '#10B981'];
+        const borderColors = ['#CBD5E1', '#991B1B', '#A16207', '#047857'];
+        const textColors = ['#94A3B8', '#FFFFFF', '#FFFFFF', '#FFFFFF'];
+        const icons = ['➕', '🔴', '🟡', '🌟'];
+
+        let statusText = '';
+        if (state === 1) statusText = '<span style="color:#EF4444; font-size:11px; background:#FEF2F2; padding:3px 6px; border-radius:6px; margin-left:6px; font-weight:900;">TE FALTA</span>';
+        else if (state === 2) statusText = '<span style="color:#D97706; font-size:11px; background:#FFFBEB; padding:3px 6px; border-radius:6px; margin-left:6px; font-weight:900;">CASI LA TENÉS</span>';
+        else if (state === 3) statusText = '<span style="color:#10B981; font-size:11px; background:#ECFDF5; padding:3px 6px; border-radius:6px; margin-left:6px; font-weight:900;">¡LOGRADO!</span>';
+
+        const row = document.createElement('div');
+        row.className = 'activity-row ' + (isDone ? 'done ' : '');
+
+        const btnCheck = document.createElement('div');
+        btnCheck.className = 'cocarda-btn';
+        btnCheck.style.backgroundColor = bgColors[state];
+        btnCheck.style.borderColor = borderColors[state];
+        btnCheck.style.color = textColors[state];
+        btnCheck.innerHTML = icons[state];
+        btnCheck.setAttribute('onclick', `clickCocarda('${item.id}')`);
+
+        const content = document.createElement('div');
+        content.className = 'act-content';
+        content.innerHTML = `
+          <div class="act-top">
+            <div><span class="act-title">${item.kid}</span>${statusText}</div>
+            <span class="act-xp" style="${isDone ? 'background:#10B981; color:white; border-color:#059669;' : ''}">${multiplicador} 🌟</span>
+          </div>
+          <div class="act-meta">${item.meta}</div>
+          <div class="act-tech">${item.tech}</div>
+          <div class="act-pedagogy">${item.pedagogy || ''}</div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;">
+            ${item.croquis ? `<button class="btn-croquis" onclick="openCroquisModal('${item.croquis}', '${item.kid.replace(/'/g, "\'")}')">🗺️ Ver croquis</button>` : ''}
+            ${state > 0 && !isFamilyMode ? `<button class="btn-share" onclick="notifyFamily('${st.name}', '${item.kid.replace(/'/g, "\'")}',${state})">📲 Avisar</button>` : ''}
+          </div>
+        `;
+
+        row.appendChild(btnCheck);
+        row.appendChild(content);
+        list.appendChild(row);
+      });
+
+      updateTotalsDisplay();
+    }
+
     function toggleCardsView() {
       document.querySelectorAll('.screen-content').forEach(el => el.style.display = 'none');
       document.getElementById('viewCards').style.display = 'flex';
@@ -1660,7 +1803,7 @@
     }
 
     function sortearCartaJusta() {
-      if (currentMode === 'family') return showAlert("🔒 Modo Familia Activado.");
+      if (isFamilyMode) return showAlert("🔒 Modo Familia Activado.");
       const st = students[activeStudent];
       const stCards = st.cards || [];
       if(stCards.length === 0) {
@@ -1685,7 +1828,7 @@
     }
 
     window.consumeCard = function(cardId, cardName) {
-      if (currentMode === 'family') return showAlert("🔒 Modo Familia: Solo lectura. No podés gastar las cartas.");
+      if (isFamilyMode) return showAlert("🔒 Modo Familia: Solo lectura. No podés gastar las cartas.");
       showConfirm(`¿Estás seguro de GASTAR la carta "${cardName}"?\n\nHará su efecto en este juego y DESAPARECERÁ del mazo de ${students[activeStudent].name}.`, function() {
         const st = students[activeStudent];
         if (st.cards) {
@@ -1702,13 +1845,29 @@
     };
 
     function renderCardsGrid() {
+      const meta = stageMeta[currentStage] || { label: currentStage, icon: "🎴" };
+      const titleEl = document.getElementById('tituloMazo');
+      if (titleEl) titleEl.innerText = `🎴 Mazo Oficial de Cartas — ${meta.label}`;
       const grid = document.getElementById('cardsGrid'); grid.innerHTML = '';
       const st = students[activeStudent]; ensureStudentData(st);
       const stCards = st.cards || []; 
-      const isFamily = (currentMode === 'family');
-      let list = extremeCardsDB;
-      if (activeCardFilter === 'inventory') list = extremeCardsDB.filter(c => stCards.includes(c.id));
-      else if (activeCardFilter !== 'all') list = extremeCardsDB.filter(c => c.id.startsWith(activeCardFilter));
+      const isFamily = (isFamilyMode);
+      const stageDeck = cardsByStage[currentStage] || [];
+      if (stageDeck.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align:center; padding:28px 16px; background:#F5F3FF; border:2px dashed #C4B5FD; border-radius:16px; color:#4C1D95;">
+            <div style="font-size:34px; margin-bottom:8px;">${meta.icon}</div>
+            <div style="font-size:15px; font-weight:900; margin-bottom:6px;">Cartas Extremas de Nivel ${meta.label}</div>
+            <p style="font-size:12.5px; font-weight:700; color:#6D28D9; max-width:420px; margin:0 auto;">
+              Espacio reservado para el mazo de este nivel. Actualmente el mazo completo de 30 cartas está activo en <strong>⚪ Blanca</strong>.
+            </p>
+          </div>
+        `;
+        return;
+      }
+      let list = stageDeck;
+      if (activeCardFilter === 'inventory') list = stageDeck.filter(c => stCards.includes(c.id));
+      else if (activeCardFilter !== 'all') list = stageDeck.filter(c => c.id.startsWith(activeCardFilter));
 
       list.forEach(c => {
         const isOwned = stCards.includes(c.id);
@@ -1742,7 +1901,7 @@
     }
 
     function awardCardToStudent(cardId) {
-      if (currentMode === 'family') return showAlert("🔒 Modo Familia Activado.");
+      if (isFamilyMode) return showAlert("🔒 Modo Familia Activado.");
       const st = students[activeStudent]; ensureStudentData(st);
       if (!st.cards.includes(cardId)) { st.cards.push(cardId); saveState(); showAlert(`🎉 ¡Carta agregada al mazo de ${st.name}!`); renderCardsGrid(); }
     }
@@ -1757,7 +1916,7 @@
     function closeCardModal() { document.getElementById('cardModal').style.display = 'none'; }
 
     window.abrirSobre = function(cantidad, costo) {
-      if (currentMode === 'family') return showAlert("🔒 Modo Familia: Solo lectura. Entregá el celular al profesor para abrir sobres.");
+      if (isFamilyMode) return showAlert("🔒 Modo Familia: Solo lectura. Entregá el celular al profesor para abrir sobres.");
       const st = students[activeStudent]; ensureStudentData(st);
       if (costo > 0) {
         if (getStudentBalance(activeStudent) < costo) {
@@ -1786,7 +1945,7 @@
     }
 
     window.openTradeModal = function() {
-      if (currentMode === 'family') return showAlert("🔒 Modo Familia: Los trueques los debe autorizar el Profesor.");
+      if (isFamilyMode) return showAlert("🔒 Modo Familia: Los trueques los debe autorizar el Profesor.");
       const st = students[activeStudent]; ensureStudentData(st);
       if(!st.cards || st.cards.length === 0) return showAlert(`❌ ${st.name} no tiene cartas para ofrecer en un trueque.`);
       document.getElementById('tradeActiveName').innerText = st.name;
@@ -1843,7 +2002,7 @@
     }
 
     window.openDuelModal = function() {
-      if (currentMode === 'family') return showAlert("🔒 Modo Familia Activado.");
+      if (isFamilyMode) return showAlert("🔒 Modo Familia Activado.");
       const st = students[activeStudent]; ensureStudentData(st);
       if(!st.cards || st.cards.length === 0) return showAlert(`❌ ${st.name} no tiene cartas para arriesgar en el duelo.`);
       document.getElementById('duelModal').style.display = 'flex';
@@ -1901,7 +2060,7 @@
         btnCheck.style.backgroundColor = isDone ? '#10B981' : '#F8FAFC'; btnCheck.style.color = isDone ? 'white' : '#94A3B8';
         btnCheck.innerText = isDone ? '✓' : '';
         btnCheck.onclick = () => {
-          if (currentMode === 'family') return showAlert("🔒 Modo Familia: Solo lectura.");
+          if (isFamilyMode) return showAlert("🔒 Modo Familia: Solo lectura.");
           if (isDone) stWarmups.splice(stWarmups.indexOf(itemId), 1); else stWarmups.push(itemId);
           students[activeStudent].warmupDone = stWarmups; saveState(); renderWarmupDetails();
         };
@@ -1924,7 +2083,7 @@
           div.innerHTML = `<div class="tienda-icon">${item.icon}</div><div class="tienda-title">${item.name}</div>
             ${item.sponsor ? `<div class="tienda-sponsor">${item.sponsor}</div>` : ''}
             <div style="font-size:16px; font-weight:900; color:#D97706; margin-top:4px;">${item.cost} 🌟</div>
-            ${currentMode === 'profe' ? `<button class="btn-buy" onclick="buyItem('${item.id}', ${item.cost}, '${item.name}')">Canjear Premio</button>` : ''}`;
+            ${!isFamilyMode ? `<button class="btn-buy" onclick="buyItem('${item.id}', ${item.cost}, '${item.name}')">Canjear Premio</button>` : ''}`;
           grid.appendChild(div);
         });
       };
@@ -1933,7 +2092,7 @@
     }
 
     function buyItem(id, cost, name) {
-      if(currentMode === 'family') return showAlert("🔒 Los canjes deben realizarse con el Profesor presente.");
+      if(isFamilyMode) return showAlert("🔒 Los canjes deben realizarse con el Profesor presente.");
       const saldo = getStudentBalance(activeStudent);
       if(saldo >= cost) {
         showConfirm(`¿Estás seguro de canjear ${cost}🌟 por: ${name}?`, function() {
@@ -1945,7 +2104,7 @@
     }
 
     window.openRuleta = function() {
-      if (currentMode === 'family') return showAlert("🔒 Modo Familia Activado: Solicitale al Profesor que habilite el sorteo.");
+      if (isFamilyMode) return showAlert("🔒 Modo Familia Activado: Solicitale al Profesor que habilite el sorteo.");
       const saldo = getStudentBalance(activeStudent);
       if (saldo < 10) return showAlert("❌ Necesitas al menos 10 🌟 disponibles para girar la ruleta.");
       document.getElementById('ruletaModal').style.display = 'flex';
@@ -1993,7 +2152,7 @@
     }
 
     function toggleGroupRoundMode() {
-      if (currentMode === 'family') return showAlert("🔒 Modo Familia Activado.");
+      if (isFamilyMode) return showAlert("🔒 Modo Familia Activado.");
       isGroupRoundMode = !isGroupRoundMode;
       const btn = document.getElementById('btnToggleGroupMode');
       if (isGroupRoundMode) {
@@ -2028,14 +2187,14 @@
     }
 
     function toggleStudentDrillInRound(stKey, drillId) {
-      if (currentMode === 'family') return showAlert("🔒 Modo Familia Activado.");
+      if (isFamilyMode) return showAlert("🔒 Modo Familia Activado.");
       if (!students[stKey].skillLevels) students[stKey].skillLevels = {};
       students[stKey].skillLevels[drillId] = (students[stKey].skillLevels[drillId] === 3) ? 0 : 3;
       saveState(); renderGroupStudentsGrid();
     }
 
     function markRoundAllDone() {
-      if (currentMode === 'family') return showAlert("🔒 Modo Familia Activado.");
+      if (isFamilyMode) return showAlert("🔒 Modo Familia Activado.");
       Object.keys(students).forEach(stKey => { if (!students[stKey].skillLevels) students[stKey].skillLevels = {}; students[stKey].skillLevels[currentRoundDrillId] = 3; });
       saveState(); renderGroupStudentsGrid();
     }
@@ -2043,28 +2202,73 @@
     function openNewStudentModal() { document.getElementById('newStudentModal').style.display = 'flex'; }
     function closeNewStudentModal() { document.getElementById('newStudentModal').style.display = 'none'; }
     function saveNewStudent() {
-      if (currentMode === 'family') return showAlert("🔒 Modo Familia Activado.");
+      if (isFamilyMode) return showAlert("🔒 Modo Familia Activado.");
       const name = document.getElementById('newStudentName').value.trim(); const avatar = document.getElementById('newStudentAvatar').value; const house = document.getElementById('newStudentHouse').value;
       if (!name) return showAlert("Ingresa un nombre."); const key = name.replace(/\s+/g, '_'); if (students[key]) return showAlert("Ya existe un alumno con ese nombre.");
       students[key] = { name, avatar, house, skillLevels: {}, warmupDone: [], cards: [], spentStars: 0, streak: 0, bonusStars: 0, honor: {respeto:0, honestidad:0, equipo:0, responsabilidad:0, esfuerzo:0, independencia:0} };
       saveState(); activeStudent = key; closeNewStudentModal(); initStudentSelector();
     }
 
+    function pedirClaveParaProfe() {
+      document.getElementById('customAlertMsg').innerText = "🔓 SALIR DE MODO FAMILIA\n\nIngresá tu clave para volver al Modo Profe:";
+      const btnArea = document.getElementById('customAlertBtnArea');
+      btnArea.innerHTML = `
+        <input type="password" id="unlockProfeInput" class="auth-input" placeholder="CLAVE" style="margin-bottom: 10px;" onkeydown="if(event.key==='Enter') confirmarDesbloqueoProfe()">
+        <div id="unlockProfeErr" style="color:#DC2626; font-size:12px; font-weight:800; margin-bottom:8px; display:none;">❌ Clave incorrecta.</div>
+        <button class="btn-custom-alert" style="background: #10B981; border-bottom-color: #059669; margin-bottom: 8px;" onclick="confirmarDesbloqueoProfe()">🔓 Desbloquear Modo Profe</button>
+        <button class="btn-custom-alert" style="background: #64748B; border-bottom-color: #475569;" onclick="document.getElementById('customAlertBox').style.display='none'">Cancelar</button>
+      `;
+      document.getElementById('customAlertBox').style.display = 'flex';
+      setTimeout(() => {
+        const inp = document.getElementById('unlockProfeInput');
+        if (inp) inp.focus();
+      }, 100);
+    }
+
+    window.confirmarDesbloqueoProfe = function() {
+      const inp = document.getElementById('unlockProfeInput');
+      const err = document.getElementById('unlockProfeErr');
+      const val = (inp ? inp.value : '').trim().toUpperCase();
+      const esDemoValida = (val === CLAVE_DEMO.toUpperCase() && !estaVencidaDemo());
+      if (val === CLAVE_MAESTRA.toUpperCase() || esDemoValida) {
+        document.getElementById('customAlertBox').style.display = 'none';
+        isFamilyMode = false;
+        document.getElementById('familyBanner').style.display = 'none';
+        setMasterMode('profe');
+      } else {
+        if (err) err.style.display = 'block';
+      }
+    };
+
     function setMasterMode(mode) {
+      // Si está en Modo Familia y toca Profe, pedir clave para destrabar
+      if (mode === 'profe' && isFamilyMode) {
+        pedirClaveParaProfe();
+        return;
+      }
+
+      if (mode === 'family') {
+        if (!isFamilyMode) {
+          isFamilyMode = true;
+          showAlert("🔒 MODO FAMILIA ACTIVADO\n\nEl celular está en Modo de Solo Lectura. Los padres pueden recorrer todas las pestañas (Valores, Desafíos, Copa, Tienda, Manual) sin poder modificar ni gastar nada.");
+        }
+        if (isGroupRoundMode) toggleGroupRoundMode();
+      }
+
       currentMode = mode;
       document.querySelectorAll('.master-btn').forEach(btn => btn.classList.remove('active'));
-      
-      if (mode === 'family') {
-          document.getElementById('btnModeFamily').classList.add('active'); 
-          showAlert("🔒 MODO FAMILIA ACTIVADO\n\nEl celular está en Modo de Solo Lectura. Los padres pueden navegar por las pestañas inferiores para ver el progreso, pero no pueden modificar ni gastar nada.");
-          document.getElementById('btnNewStudent').style.display = 'none';
-          document.getElementById('btnStreak').style.display = 'none';
-          document.getElementById('btnToggleGroupMode').style.display = 'none';
-          if(isGroupRoundMode) toggleGroupRoundMode(); 
+
+      // Mantener controles de Profe ocultos y cartel visible mientras isFamilyMode esté activo
+      if (isFamilyMode) {
+        document.getElementById('familyBanner').style.display = 'block';
+        document.getElementById('btnNewStudent').style.display = 'none';
+        document.getElementById('btnStreak').style.display = 'none';
+        document.getElementById('btnToggleGroupMode').style.display = 'none';
       } else {
-          document.getElementById('btnNewStudent').style.display = 'inline-block';
-          document.getElementById('btnStreak').style.display = 'inline-block';
-          document.getElementById('btnToggleGroupMode').style.display = 'inline-block';
+        document.getElementById('familyBanner').style.display = 'none';
+        document.getElementById('btnNewStudent').style.display = 'inline-block';
+        document.getElementById('btnStreak').style.display = 'inline-block';
+        document.getElementById('btnToggleGroupMode').style.display = 'inline-block';
       }
 
       document.querySelectorAll('.screen-content').forEach(el => el.style.display = 'none');
@@ -2073,36 +2277,38 @@
       document.getElementById('masterWarmupBar').style.display = 'flex';
       document.getElementById('progressionStrip').style.display = 'flex';
 
-      if(mode === 'profe' || mode === 'family') {
-        if(mode==='profe') document.getElementById('btnModeProfe').classList.add('active');
+      if (mode === 'profe' || mode === 'family') {
+        if (isFamilyMode) document.getElementById('btnModeFamily').classList.add('active');
+        else document.getElementById('btnModeProfe').classList.add('active');
         document.getElementById('viewTechnical').style.display = 'flex';
-      } else if(mode === 'valores') {
+        renderActivities();
+      } else if (mode === 'valores') {
         document.getElementById('btnModeValores').classList.add('active');
         document.getElementById('masterWarmupBar').style.display = 'none'; 
         document.getElementById('progressionStrip').style.display = 'none'; 
         document.getElementById('viewValores').style.display = 'flex';
         renderHonorShield();
-      } else if(mode === 'desafios') {
+      } else if (mode === 'desafios') {
         document.getElementById('btnModeDesafios').classList.add('active'); 
         document.getElementById('heroBar').style.display = 'none'; 
         document.getElementById('masterWarmupBar').style.display = 'none';
         document.getElementById('progressionStrip').style.display = 'none';
         document.getElementById('viewDesafios').style.display = 'flex';
         dibujarBatallaNaval(); renderClasificaciones();
-      } else if(mode === 'copa') {
+      } else if (mode === 'copa') {
         document.getElementById('btnModeCopa').classList.add('active'); 
         document.getElementById('heroBar').style.display = 'none'; 
         document.getElementById('masterWarmupBar').style.display = 'none'; 
         document.getElementById('progressionStrip').style.display = 'none'; 
         document.getElementById('viewCopa').style.display = 'flex'; 
         renderCopa(); 
-      } else if(mode === 'tienda') {
+      } else if (mode === 'tienda') {
         document.getElementById('btnModeTienda').classList.add('active'); 
         document.getElementById('masterWarmupBar').style.display = 'none'; 
         document.getElementById('progressionStrip').style.display = 'none'; 
         document.getElementById('viewTienda').style.display = 'flex'; 
         renderTienda();
-      } else if(mode === 'manual') {
+      } else if (mode === 'manual') {
         document.getElementById('btnModeManual').classList.add('active'); 
         document.getElementById('heroBar').style.display = 'flex'; 
         document.getElementById('masterWarmupBar').style.display = 'none'; 
