@@ -229,6 +229,48 @@
       cursor: pointer; margin-top: 8px;
     }
 
+  
+    /* === ESTILOS VISUALES CARTAS EXTREMAS (30 DISEÑOS + DORSO) === */
+    .cards-comic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+    .comic-card { padding: 10px; gap: 8px; }
+    .card-art-wrap { position: relative; width: 100%; aspect-ratio: 2 / 3; border-radius: 14px; overflow: hidden; background: linear-gradient(135deg, #E0F2FE, #EFF6FF); border: 2px solid #CBD5E1; cursor: pointer; transition: transform 0.15s ease; }
+    .card-art-wrap:hover { transform: translateY(-2px); }
+    .card-art-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-art-fallback { width: 100%; height: 100%; display: none; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 14px 10px; background: linear-gradient(145deg, #0EA5E9, #1D4ED8); color: #FFFFFF; gap: 8px; }
+    .card-art-fallback .fb-icon { font-size: 42px; }
+    .card-art-fallback .fb-title { font-size: 15px; font-weight: 1000; text-transform: uppercase; line-height: 1.2; }
+    .card-art-fallback .fb-rule { font-size: 11.5px; font-weight: 700; background: rgba(255,255,255,0.18); padding: 8px; border-radius: 10px; line-height: 1.3; }
+    .card-art-fallback .fb-file { font-size: 10px; font-weight: 800; background: rgba(15,23,42,0.45); padding: 3px 8px; border-radius: 8px; color: #FDE047; }
+    .card-actions-row { display: flex; gap: 6px; margin-top: 2px; flex-wrap: wrap; }
+    .btn-card-ver { background: #0284C7; color: #FFFFFF; border: none; border-bottom: 4px solid #0369A1; padding: 9px 8px; border-radius: 12px; font-weight: 900; font-size: 12px; cursor: pointer; flex: 1; min-width: 70px; }
+    .btn-card-ver:active, .btn-card-give:active, .btn-card-play:active { transform: scale(0.96); }
+    .card-modal-visual-box { background: #FFFFFF; border: 5px solid #0284C7; border-radius: 24px; max-width: 440px; width: 95vw; max-height: 94vh; padding: 14px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; text-align: center; }
+    .card-modal-img-wrap { width: 100%; max-width: 380px; margin: 0 auto; aspect-ratio: 2 / 3; border-radius: 16px; overflow: hidden; border: 2px solid #CBD5E1; background: #F8FAFC; }
+    .card-modal-img-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+    /* SOBRE SORPRESA & DUELO (GIRO 3D CON DORSO OFICIAL) */
+    .pack-modal-box { background: linear-gradient(180deg, #0F172A, #1E293B); border: 4px solid #38BDF8; border-radius: 26px; max-width: 760px; width: 96vw; max-height: 94vh; padding: 18px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; text-align: center; color: #FFFFFF; }
+    .pack-cards-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; padding: 6px 0; }
+    .flip-slot { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 205px; max-width: 44vw; }
+    .flip-card { width: 100%; aspect-ratio: 2 / 3; perspective: 1000px; cursor: pointer; }
+    .flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; }
+    .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+    .flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 14px; overflow: hidden; border: 3px solid #E2E8F0; box-shadow: 0 10px 24px rgba(0,0,0,0.45); }
+    .flip-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .flip-face-back-fallback { width: 100%; height: 100%; display: none; flex-direction: column; justify-content: center; align-items: center; background: radial-gradient(circle, #0284C7, #1E3A8A); color: #FFFFFF; padding: 12px; text-align: center; gap: 8px; }
+    .flip-front { transform: rotateY(180deg); background: #FFFFFF; }
+    .tap-hint { font-size: 11px; font-weight: 900; color: #FDE047; animation: pulseHint 1.4s infinite; }
+    @keyframes pulseHint { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+    /* TRUEQUE Y DUELO PREVIEW */
+    .trade-preview-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 4px 0; }
+    .mini-card-preview { width: 115px; aspect-ratio: 2 / 3; border-radius: 10px; overflow: hidden; border: 2.5px solid #3B82F6; background: #EFF6FF; cursor: pointer; position: relative; flex-shrink: 0; }
+    .mini-card-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .duel-preview-wrap { display: flex; justify-content: center; margin: 6px 0; }
+    .sorteo-visual-wrap { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; width: 100%; }
+    .sorteo-thumb { width: 110px; aspect-ratio: 2 / 3; border-radius: 12px; overflow: hidden; border: 3px solid #7C3AED; background: #F5F3FF; cursor: pointer; flex-shrink: 0; box-shadow: 0 6px 14px rgba(124,58,237,0.25); }
+    .sorteo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
   </style>
 </head>
 <body>
@@ -487,9 +529,14 @@
           <button onclick="sortearCartaJusta()" style="background: #7C3AED; color: white; border: none; border-bottom: 4px solid #5B21B6; padding: 10px 20px; border-radius: 12px; font-weight: 900; font-size: 13px; cursor: pointer;">✨ Sortear Carta Justa</button>
         </div>
 
-        <div class="cards-pills-scroll" id="cardFilterPills" style="margin-bottom:14px; display:flex; gap:8px; overflow-x:auto;">
-          <button class="filter-pill active" id="cbtn-all" onclick="setCardFilter('all')">🌟 Todas</button>
+        <div class="cards-pills-scroll" id="cardFilterPills" style="margin-bottom:14px; display:flex; gap:8px; overflow-x:auto; padding-bottom:4px;">
+          <button class="filter-pill active" id="cbtn-all" onclick="setCardFilter('all')">🌟 Todas (30)</button>
           <button class="filter-pill" id="cbtn-inventory" onclick="setCardFilter('inventory')">🎒 Del Alumno</button>
+          <button class="filter-pill" id="cbtn-xxs1" onclick="setCardFilter('xxs1')">⚪ XXS 1</button>
+          <button class="filter-pill" id="cbtn-xxs2" onclick="setCardFilter('xxs2')">⚪ XXS 2</button>
+          <button class="filter-pill" id="cbtn-xxs3" onclick="setCardFilter('xxs3')">⚪ XXS 3</button>
+          <button class="filter-pill" id="cbtn-xxs4" onclick="setCardFilter('xxs4')">⚪ XXS 4</button>
+          <button class="filter-pill" id="cbtn-xxs5" onclick="setCardFilter('xxs5')">⚪ XXS 5</button>
         </div>
         <div class="cards-comic-grid" id="cardsGrid"></div>
       </div>
@@ -552,7 +599,31 @@
     </div>
   </div>
 
-  <div class="modal-overlay" id="cardModal"><div class="modal-card-box"><div id="cardModalBody"></div><button class="btn-close-modal" onclick="closeCardModal()">Cerrar</button></div></div>
+  <div class="modal-overlay" id="cardModal" onclick="if(event.target===this) closeCardModal()">
+    <div class="card-modal-visual-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <h3 id="cardModalTitle" style="color: #0369A1; font-weight: 1000; font-size: 16px; margin:0; text-align:left;">🎴 Carta Extrema</h3>
+        <button class="btn-close-modal" style="padding: 6px 12px; font-size: 12px;" onclick="closeCardModal()">✖ Cerrar</button>
+      </div>
+      <div id="cardModalBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL VISUAL SOBRE SORPRESA Y DUELO (GIRO 3D CON DORSO) -->
+  <div class="modal-overlay" id="packModal" onclick="if(event.target===this) closePackModal()">
+    <div class="pack-modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <h3 id="packModalTitle" style="color: #FDE047; font-weight: 1000; font-size: 18px; margin:0;">🎁 ¡SOBRE SORPRESA!</h3>
+        <button class="btn-close-modal" style="padding: 6px 12px; font-size: 12px;" onclick="closePackModal()">✖ Cerrar</button>
+      </div>
+      <p id="packModalSubtitle" style="font-size: 12.5px; font-weight: 800; color: #BAE6FD; margin: 0;">Tocá cada carta para darla vuelta y descubrir qué te tocó 👇</p>
+      <div class="pack-cards-grid" id="packCardsGrid"></div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:4px;">
+        <button id="btnRevealAllPack" onclick="revealAllPackCards()" style="background: #FACC15; color: #713F12; border: none; border-bottom: 4px solid #CA8A04; padding: 10px 18px; border-radius: 12px; font-weight: 900; font-size: 13px; cursor: pointer;">✨ Dar vuelta todas</button>
+        <button onclick="closePackModal()" style="background: #10B981; color: #FFFFFF; border: none; border-bottom: 4px solid #059669; padding: 10px 18px; border-radius: 12px; font-weight: 900; font-size: 13px; cursor: pointer;">✅ Guardar en el mazo</button>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL DE LA RULETA -->
   <div class="modal-overlay" id="ruletaModal">
@@ -567,15 +638,16 @@
   <div class="modal-overlay" id="tradeModal">
     <div class="modal-card-box" style="border-color: #3B82F6;">
       <h3 style="color: #1E3A8A; font-weight: 1000; text-align: center; font-size: 18px;">🤝 Trueque Digital</h3>
+      <div id="tradeVisualPreview" class="trade-preview-row"></div>
       <div style="background: #F8FAFC; padding: 10px; border-radius: 12px; border: 2px solid #E2E8F0;">
         <label style="font-size: 11px; font-weight: 900; color: #64748B;">Mandar Carta de <span id="tradeActiveName" style="color:#0F172A;"></span>:</label>
-        <select id="tradeCardA" style="width: 100%; padding: 8px; border-radius: 8px; border: 2px solid #CBD5E1; font-weight: 800; outline: none; margin-top: 4px;"></select>
+        <select id="tradeCardA" onchange="updateTradeVisualPreview()" style="width: 100%; padding: 8px; border-radius: 8px; border: 2px solid #CBD5E1; font-weight: 800; outline: none; margin-top: 4px;"></select>
       </div>
       <div style="background: #F8FAFC; padding: 10px; border-radius: 12px; border: 2px solid #E2E8F0;">
         <label style="font-size: 11px; font-weight: 900; color: #64748B;">Intercambiar con (Alumno B):</label>
         <select id="tradeStudentB" onchange="updateTradeCardB()" style="width: 100%; padding: 8px; border-radius: 8px; border: 2px solid #CBD5E1; font-weight: 800; outline: none; margin-top: 4px;"></select>
         <label style="font-size: 11px; font-weight: 900; color: #64748B; display: block; margin-top: 10px;">Recibir Carta de Alumno B:</label>
-        <select id="tradeCardB" style="width: 100%; padding: 8px; border-radius: 8px; border: 2px solid #CBD5E1; font-weight: 800; outline: none; margin-top: 4px;"></select>
+        <select id="tradeCardB" onchange="updateTradeVisualPreview()" style="width: 100%; padding: 8px; border-radius: 8px; border: 2px solid #CBD5E1; font-weight: 800; outline: none; margin-top: 4px;"></select>
       </div>
       <button onclick="executeTrade()" style="background: #3B82F6; color: white; border: none; border-bottom: 4px solid #1E40AF; padding: 10px; border-radius: 12px; font-weight: 900; cursor: pointer; margin-top: 8px;">🔄 Confirmar Trueque</button>
       <button class="btn-close-modal" onclick="closeTradeModal()">Cancelar</button>
@@ -586,9 +658,10 @@
     <div class="modal-card-box" style="border-color: #EF4444;">
       <h3 style="color: #991B1B; font-weight: 1000; text-align: center; font-size: 18px;">⚡ Conserva o Cambia</h3>
       <p style="font-size: 12px; font-weight: 700; color: #475569; text-align: center; margin-bottom: 10px;">Seleccioná la carta que querés arriesgar. ¡Se perderá y recibirás una nueva al azar del mazo!</p>
+      <div id="duelVisualPreview" class="duel-preview-wrap"></div>
       <div style="background: #FEF2F2; padding: 10px; border-radius: 12px; border: 2px solid #FCA5A5;">
         <label style="font-size: 11px; font-weight: 900; color: #991B1B;">Carta a arriesgar:</label>
-        <select id="duelCard" style="width: 100%; padding: 8px; border-radius: 8px; border: 2px solid #F87171; font-weight: 800; outline: none; margin-top: 4px;"></select>
+        <select id="duelCard" onchange="updateDuelVisualPreview()" style="width: 100%; padding: 8px; border-radius: 8px; border: 2px solid #F87171; font-weight: 800; outline: none; margin-top: 4px;"></select>
       </div>
       <button onclick="executeDuel()" style="background: #EF4444; color: white; border: none; border-bottom: 4px solid #991B1B; padding: 10px; border-radius: 12px; font-weight: 900; cursor: pointer; margin-top: 8px;">🎲 ¡Arriesgar y Cambiar!</button>
       <button class="btn-close-modal" onclick="closeDuelModal()">Mejor la conservo</button>
@@ -1094,37 +1167,39 @@
       roja: {}, naranja: {}, verde: {}, amarilla: {}
     };
 
+    const CARD_BACK_IMG = "dorso.jpeg";
+
     const extremeCardsDB = [
-      { id: "xxs1_1", level: "XXS 1", name: "En la esquina", rule: "El jugador comienza cada punto desde diferentes esquinas.", que: "Al rival", quien: "Todo el partido", cuando: "Al iniciar", icon: "📐" },
-      { id: "xxs1_2", level: "XXS 1", name: "Sin control", rule: "Cada devolución debe realizarse sin bloquear la pelota.", que: "Al rival", quien: "Durante 1 gol", cuando: "Al devolver", icon: "⚡" },
-      { id: "xxs1_3", level: "XXS 1", name: "Cambios de perfil", rule: "Obligación de alternar derecha y revés en cada golpe.", que: "Al rival", quien: "Durante 2 goles", cuando: "En el peloteo", icon: "🔄" },
-      { id: "xxs1_4", level: "XXS 1", name: "De lado a lado 2 manos", rule: "Obligación de jugar de cada lado a 2 manos.", que: "Al rival", quien: "Todo el partido", when: "En todo el juego", icon: "🤲" },
-      { id: "xxs1_5", level: "XXS 1", name: "De lado a lado 1 mano", rule: "Obligación de jugar a 1 mano de los 2 lados.", que: "Al rival", quien: "Todo el partido", when: "En todo el juego", icon: "✋" },
-      { id: "xxs1_6", level: "XXS 1", name: "Desde la orilla", rule: "El jugador debe golpear la pelota desde su línea de fondo.", que: "Al rival", quien: "Durante 1 gol", when: "Al impactar", icon: "🛑" },
-      { id: "xxs2_1", level: "XXS 2", name: "En la cima", rule: "El jugador comienza desde atrás y se da la vuelta en la cima.", que: "Al rival", quien: "Por 1 gol", when: "Al iniciar", icon: "⛰️" },
-      { id: "xxs2_2", level: "XXS 2", name: "Pato en una pata", rule: "Cada golpe debe hacerse estando en un solo pie.", que: "Al rival", quien: "Durante 1 gol", when: "En el impacto", icon: "🦆" },
-      { id: "xxs2_3", level: "XXS 2", name: "Piratas del tenis", rule: "El jugador juega con un ojo tapado con un parche o mano.", que: "Al rival", quien: "Durante 2 goles", when: "Todo el tanto", icon: "🏴‍☠️" },
-      { id: "xxs2_4", level: "XXS 2", name: "Calma Fanfarrona!", rule: "Jugar con una mano en el bolsillo o detrás de la espalda.", que: "Al rival", quien: "Durante 1 gol", when: "Todo el tanto", icon: "🤫" },
-      { id: "xxs2_5", level: "XXS 2", name: "Aquí en La Isla!!", rule: "El jugador se ubica dentro del círculo marcado con cuerda.", que: "Al rival", quien: "Hasta el próximo punto", when: "En el saque", icon: "🏝️" },
-      { id: "xxs2_6", level: "XXS 2", name: "No te muevas!!", rule: "El jugador hace la estatua tras su golpe hasta que cruce la red.", que: "Al rival", quien: "Durante 1 gol", when: "Post-impacto", icon: "🗿" },
-      { id: "xxs3_1", level: "XXS 3", name: "Boom de derecha!!", rule: "El siguiente tanto anotado de derecha suma 2 puntos.", que: "Poseedor", quien: "Válido por 1 gol", when: "Al definir", icon: "💥" },
-      { id: "xxs3_2", level: "XXS 3", name: "Revés de fuego!!!", rule: "El siguiente tanto anotado de revés vale 2 puntos.", que: "Poseedor", quien: "Válido por 1 gol", when: "Al definir", icon: "🔥" },
-      { id: "xxs3_3", level: "XXS 3", name: "Penales!!!", rule: "El jugador puede avanzar al centro del campo para definir.", que: "Poseedor", quien: "Durante 2 goles", when: "Al atacar", icon: "🥅" },
-      { id: "xxs3_4", level: "XXS 3", name: "Doble toque!", rule: "El jugador puede controlar la pelota 1 vez antes de pasarla.", that: "Poseedor", who: "Durante el juego", when: "Recepción", icon: "✌️" },
-      { id: "xxs3_5", level: "XXS 3", name: "Arco pequeño!!", rule: "Se reduce el arco u objetivo de impacto del jugador.", that: "Poseedor", who: "Hasta el próximo punto", when: "En defensa", icon: "🎯" },
-      { id: "xxs3_6", level: "XXS 3", name: "Vos lo elegís!!", rule: "Vos elegís si tu gol de derecha o de revés valdrá 2 puntos.", que: "Poseedor", quien: "Hasta el próximo punto", when: "Al cantar golpe", icon: "⭐" },
-      { id: "xxs4_1", level: "XXS 4", name: "2 goles!!", rule: "Se crean 2 arcos en las esquinas para cada campo de juego.", that: "Ambos", who: "Todo el juego", when: "En el partido", icon: "🥅" },
-      { id: "xxs4_2", level: "XXS 4", name: "Más rápido!!!", rule: "Reducción de la longitud de la cancha (cancha más corta).", that: "Ambos", who: "Por 2 goles", when: "En 2 tantos", icon: "🏃" },
-      { id: "xxs4_3", level: "XXS 4", name: "Doble cara!!!", rule: "Si bloqueo de revés, golpeo de derecha y viceversa.", that: "Ambos", who: "Por 1 gol", when: "En peloteo", icon: "🎭" },
-      { id: "xxs4_4", level: "XXS 4", name: "Apoyos abiertos!!", rule: "Todos los golpes deben ejecutarse con apoyos abiertos.", that: "Ambos", who: "Por 1 punto", when: "Al apoyar pies", icon: "🦶" },
-      { id: "xxs4_5", level: "XXS 4", name: "Apoyos cerrados!!", rule: "Todos los apoyos deben ser lineales o cerrados al golpear.", that: "Ambos", who: "Todo el juego", when: "En carrera", icon: "👟" },
-      { id: "xxs4_6", level: "XXS 4", name: "Mala mano!!", rule: "Tienes que cambiar de mano para sostener la raqueta en cada tiro.", that: "Ambos", who: "Hasta el próximo punto", when: "En cada tiro", icon: "🤹" },
-      { id: "xxs5_1", level: "XXS 5", name: "Ladrón!!", rule: "Tomas aleatoriamente una carta del mazo de tu rival.", that: "Poseedor", who: "En cualquier momento", when: "¡Acción sorpresa!", icon: "🦹" },
-      { id: "xxs5_2", level: "XXS 5", name: "El Espejo!!!", rule: "Devuelve o rebota el efecto de la carta que te jugaron.", that: "Poseedor", who: "En cualquier momento", when: "Como respuesta", icon: "🪞" },
-      { id: "xxs5_3", level: "XXS 5", name: "Invertir puntos!!!", rule: "Los jugadores intercambian sus tanteadores actuales.", that: "Ambos", who: "En cualquier momento", when: "En tiebreak", icon: "🔀" },
-      { id: "xxs5_4", level: "XXS 5", name: "Punto Extra +1", rule: "El jugador suma 1 punto de forma directa a su tanteador.", that: "Poseedor", who: "En cualquier momento", when: "Cualquier tanto", icon: "➕" },
-      { id: "xxs5_5", level: "XXS 5", name: "Menos 1!!", rule: "Te permite restar 1 punto del tanteador del rival.", that: "Poseedor", who: "En cualquier momento", when: "Cualquier tanto", icon: "➖" },
-      { id: "xxs5_6", level: "XXS 5", name: "No la quiero!!", rule: "Cancela de inmediato el efecto de una carta de tu elección.", that: "Poseedor", who: "En cualquier momento", when: "Anulación", icon: "🚫" }
+      { id: "xxs1_1", level: "XXS 1", name: "En la esquina", rule: "El jugador comienza cada punto desde diferentes esquinas.", que: "Al rival", quien: "Durante todo el partido", cuando: "Al iniciar", icon: "📐", img: "1ra Carta nivel XXs 1 Blanco.jpeg" },
+      { id: "xxs1_2", level: "XXS 1", name: "Sin control", rule: "Cada devolución debe realizarse sin bloquear la pelota.", que: "Al rival", quien: "Durante 1 gol", cuando: "Al devolver", icon: "⚡", img: "2da Carta Nivel XXS 1 Blanco.jpeg" },
+      { id: "xxs1_3", level: "XXS 1", name: "Cambios de perfil", rule: "Obligación de alternar derecha y revés en cada golpe.", que: "Al rival", quien: "Durante 2 goles", cuando: "En el peloteo", icon: "🔄", img: "3ra Carta Nivel XXS 1 Blanco.jpeg" },
+      { id: "xxs1_4", level: "XXS 1", name: "De lado a lado 2 manos", rule: "Obligación de jugar de cada lado a 2 manos.", que: "Al rival", quien: "Durante todo el partido", cuando: "En todo el juego", icon: "🤲", img: "4ta Carta Nivel XXS 1 Blanco.jpeg" },
+      { id: "xxs1_5", level: "XXS 1", name: "Desde la orilla", rule: "El jugador debe golpear la pelota desde su línea de gol.", que: "Al rival", quien: "Durante 1 gol", cuando: "Al impactar", icon: "🛑", img: "5ta Carta Nivel XXS 1 Blanco.jpeg" },
+      { id: "xxs1_6", level: "XXS 1", name: "De lado a lado con 1 mano", rule: "Obligación de jugar a 1 mano de los 2 lados.", que: "Al rival", quien: "Durante todo el partido", cuando: "En todo el juego", icon: "✋", img: "6ta carta Nivel XXS 1 Blanco.jpeg" },
+      { id: "xxs2_1", level: "XXS 2", name: "Pato en una pata", rule: "Cada golpe debe hacerse estando solo en 1 pie.", que: "Al rival", quien: "Durante 1 gol", cuando: "En el impacto", icon: "🦆", img: "1ra Carta Nivel XXS 2 Blanco.jpeg" },
+      { id: "xxs2_2", level: "XXS 2", name: "A la señal", rule: "El jugador comienza de espaldas y se gira a la señal de «ya».", que: "Al rival", quien: "En el saque y por 1 gol", cuando: "Al iniciar", icon: "⛰️", img: "2da Carta Nivel XXS 2 Blanco.jpeg" },
+      { id: "xxs2_3", level: "XXS 2", name: "Piratas del tenis", rule: "El jugador juega con un parche en el ojo.", que: "Al rival", quien: "Durante 2 goles", cuando: "Todo el tanto", icon: "🏴‍☠️", img: "3ra Carta Nivel XXS 2 Blanco.jpeg" },
+      { id: "xxs2_4", level: "XXS 2", name: "Calma Fanfarrona!", rule: "Obligación de jugar con una mano en el bolsillo o detrás de tu espalda.", que: "Al rival", quien: "Durante 1 gol", cuando: "Todo el tanto", icon: "🤫", img: "4ta carta Nivel XXS 2 Blanco.jpeg" },
+      { id: "xxs2_5", level: "XXS 2", name: "Aquí mismo en La Isla!!", rule: "El jugador se pone de pie y toma su lugar en el círculo con la cuerda.", que: "Al rival", quien: "Hasta el próximo punto", cuando: "En el saque", icon: "🏝️", img: "5ta carta Nivel XXS 2 Blanco.jpeg" },
+      { id: "xxs2_6", level: "XXS 2", name: "No te muevas!!", rule: "El jugador hace la estatua de su golpe hasta que la pelota cruza la mitad del campo.", que: "Al rival", quien: "Durante 1 gol", cuando: "Post-impacto", icon: "🗿", img: "6ta Carta Nivel XXS 2 Blanco.jpeg" },
+      { id: "xxs3_1", level: "XXS 3", name: "Boom de derecha!!", rule: "El siguiente gol de derecha suma 2 puntos.", que: "El poseedor de la carta", quien: "Válido solo para 1 gol", cuando: "Al definir", icon: "💥", img: "1ra Carta Nivel XXS 3 Blanco.jpeg" },
+      { id: "xxs3_2", level: "XXS 3", name: "Revés de fuego!!!", rule: "El siguiente gol anotado de revés vale 2 puntos.", que: "El poseedor de la carta", quien: "Válido solo para 1 gol", cuando: "Al definir", icon: "🔥", img: "2da Carta Nivel XXS 3 Blanco.jpeg" },
+      { id: "xxs3_3", level: "XXS 3", name: "Penales!!!", rule: "El jugador puede avanzar hasta el centro del campo para golpear la pelota.", que: "El poseedor de la carta", quien: "Durante 2 goles", cuando: "Al atacar", icon: "🥅", img: "3ra Carta Nivel XXS 3 Blanco.jpeg" },
+      { id: "xxs3_4", level: "XXS 3", name: "Doble toque!", rule: "Posibilidad de que el jugador controle la pelota una vez antes de golpear.", que: "El poseedor de la carta", quien: "Durante el juego", cuando: "Recepción", icon: "✌️", img: "4ta Carta Nivel XXS 3 Blanco.jpeg" },
+      { id: "xxs3_5", level: "XXS 3", name: "Arco pequeño!!", rule: "Se reduce el objetivo (arco) del jugador.", que: "Al poseedor de la carta", quien: "Hasta el próximo punto", cuando: "En defensa", icon: "🎯", img: "5ta Carta Nivel XXS 3 Blanco.jpeg" },
+      { id: "xxs3_6", level: "XXS 3", name: "Vos lo elegís!!", rule: "Dependiendo de la elección del jugador/a, el gol de derecha o revés vale 2 puntos.", que: "Al poseedor de la carta", quien: "Hasta el próximo punto", cuando: "Al cantar golpe", icon: "⭐", img: "6ta Carta Nivel XXS 3 Blanco.jpeg" },
+      { id: "xxs4_1", level: "XXS 4", name: "Más rápido!!!", rule: "Reducción de la longitud del campo.", que: "Para los dos jugadores", quien: "Válido por 2 goles", cuando: "En 2 tantos", icon: "🏃", img: "1ra Carta Nivel XXS 4 Blanco.jpeg" },
+      { id: "xxs4_2", level: "XXS 4", name: "2 goles!!", rule: "Se crean 2 arcos en las esquinas para cada campo.", que: "Para los dos jugadores", quien: "Durante todo el juego", cuando: "En el partido", icon: "🥅", img: "2da Carta Nivel XXS 4 Blanco.jpeg" },
+      { id: "xxs4_3", level: "XXS 4", name: "Doble cara!!!", rule: "Si bloqueo de revés, golpeo de derecha y viceversa.", que: "Para los dos jugadores/as", quien: "Por 1 solo gol", cuando: "En peloteo", icon: "🎭", img: "3ra Carta Nivel XXS 4 Blanco.jpeg" },
+      { id: "xxs4_4", level: "XXS 4", name: "Apoyos abiertos!!", rule: "Todos los golpes se dan con apoyos abiertos.", que: "Para los dos jugadores/as", quien: "Por 1 solo punto", cuando: "Al apoyar pies", icon: "🦶", img: "4ta Carta Nivel XXS 4 Blanco.jpeg" },
+      { id: "xxs4_5", level: "XXS 4", name: "Apoyos cerrados!!", rule: "Todos los apoyos están lineales o cerrados cuando se golpea.", que: "Para los dos jugadores/as", quien: "Por todo el juego", cuando: "En carrera", icon: "👟", img: "5ta Carta Nivel XXS 4 Blanco.jpeg" },
+      { id: "xxs4_6", level: "XXS 4", name: "Mala mano!!", rule: "Tienes que cambiar de manos para sostener la raqueta por cada golpe.", que: "Para los dos jugadores", quien: "Hasta el próximo punto", cuando: "En cada tiro", icon: "🤹", img: "6ta Carta Nivel XXS 4 Blanco.jpeg" },
+      { id: "xxs5_1", level: "XXS 5", name: "Ladrón!!", rule: "El jugador toma aleatoriamente una carta del jugador contrario.", que: "El poseedor de la carta", quien: "En cualquier momento", cuando: "¡Acción sorpresa!", icon: "🦹", img: "1ra Carta Nivel XXS 5 Blanco.jpeg" },
+      { id: "xxs5_2", level: "XXS 5", name: "El Espejo!!!", rule: "Devolver el efecto de una carta.", que: "El poseedor de la carta", quien: "En cualquier momento", cuando: "Como respuesta", icon: "🪞", img: "2da Carta Nivel XXS 5 Blanco.jpeg" },
+      { id: "xxs5_3", level: "XXS 5", name: "Invertir los puntos!!!", rule: "Los jugadores cambian su puntuación.", que: "Para los dos jugadores/as", quien: "En cualquier momento", cuando: "En cualquier momento", icon: "🔀", img: "3ra Carta Nivel XXS 5 Blanco.jpeg" },
+      { id: "xxs5_4", level: "XXS 5", name: "Bonus +1", rule: "El jugador suma 1 gol a su puntuación.", que: "Para el poseedor de la carta", quien: "En cualquier momento", cuando: "Cualquier tanto", icon: "➕", img: "4ta Carta Nivel XXS 5 Blanco.jpeg" },
+      { id: "xxs5_5", level: "XXS 5", name: "Menos 1!!", rule: "Te permite eliminar 1 gol del oponente.", que: "Al poseedor de la carta", quien: "En cualquier momento", cuando: "Cualquier tanto", icon: "➖", img: "5ta Carta Nivel XXS 5 Blanco.jpeg" },
+      { id: "xxs5_6", level: "XXS 5", name: "No la quiero!!", rule: "Cancela el efecto de una carta de su elección.", que: "Al poseedor de la carta", quien: "En cualquier momento", cuando: "Anulación", icon: "🚫", img: "6ta Carta Nivel XXS 5 Blanco.jpeg" }
     ];
 
     const cardsByStage = {
@@ -1802,29 +1877,115 @@
       renderCardsGrid();
     }
 
+    window.fixCardImg = function(img) {
+      let t = parseInt(img.getAttribute('data-try') || '0', 10);
+      let base = (img.getAttribute('data-base') || '').replace(/\.(jpg|jpeg|png)$/i, '');
+      const exts = [' .jpeg', '.jpg', '.JPG', '.JPEG', '.png', '.PNG'];
+      if (t < exts.length) {
+        img.setAttribute('data-try', String(t + 1));
+        img.src = encodeURI(base + exts[t]);
+      } else {
+        img.onerror = null;
+        img.style.display = 'none';
+        const fb = img.nextElementSibling;
+        if (fb) fb.style.display = 'flex';
+      }
+    };
+
+    window.fixBackImg = function(img) {
+      let t = parseInt(img.getAttribute('data-try') || '0', 10);
+      let base = CARD_BACK_IMG.replace(/\.(jpg|jpeg|png)$/i, '');
+      const exts = ['.JPG', '.jpeg', '.JPEG', '.png', '.PNG'];
+      if (t < exts.length) {
+        img.setAttribute('data-try', String(t + 1));
+        img.src = encodeURI(base + exts[t]);
+      } else {
+        img.onerror = null;
+        img.style.display = 'none';
+        const fb = img.nextElementSibling;
+        if (fb) fb.style.display = 'flex';
+      }
+    };
+
+    function buildCardVisualHtml(c, compact) {
+      return `
+        <img src="${encodeURI(c.img)}" data-base="${c.img}" data-try="0" alt="${c.name}" onerror="fixCardImg(this)">
+        <div class="card-art-fallback">
+          <div class="fb-icon">${c.icon}</div>
+          <div class="fb-title">${c.name}</div>
+          ${compact ? '' : `<div class="fb-rule">${c.rule}</div>`}
+          <div class="fb-file">Subir: ${c.img}</div>
+        </div>
+      `;
+    }
+
+    function buildCardBackHtml() {
+      return `
+        <img src="${encodeURI(CARD_BACK_IMG)}" data-try="0" alt="Dorso Cartas Extremas" onerror="fixBackImg(this)">
+        <div class="flip-face-back-fallback">
+          <div style="font-size:36px;">🎾</div>
+          <div style="font-size:15px; font-weight:1000; letter-spacing:1px;">CARTAS EXTREMAS</div>
+          <div style="font-size:10px; font-weight:800; color:#BAE6FD;">DIVERTITENIS</div>
+          <div style="font-size:9px; background:rgba(15,23,42,0.45); padding:3px 7px; border-radius:6px; color:#FDE047;">Subir: ${CARD_BACK_IMG}</div>
+        </div>
+      `;
+    }
+
+    let sorteoInterval = null;
+
     function sortearCartaJusta() {
       if (isFamilyMode) return showAlert("🔒 Modo Familia Activado.");
-      const st = students[activeStudent];
+      const st = students[activeStudent]; ensureStudentData(st);
       const stCards = st.cards || [];
-      if(stCards.length === 0) {
-        document.getElementById('resultadoSorteoAlAzar').innerHTML = `⚠️ El alumno no tiene cartas en su mazo todavía. ¡Entregale algunas!`;
+      const box = document.getElementById('resultadoSorteoAlAzar');
+      if (stCards.length === 0) {
+        box.innerHTML = `⚠️ ${st.name} no tiene cartas en su mazo todavía. ¡Entregale algunas o abrí un Sobre Sorpresa!`;
         return;
       }
-      const randomIndex = Math.floor(Math.random() * stCards.length);
-      const cartaId = stCards[randomIndex];
-      const cardObj = extremeCardsDB.find(c => c.id === cartaId);
-      
-      if(cardObj) {
-        document.getElementById('resultadoSorteoAlAzar').innerHTML = `
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <span style="font-size: 24px;">${cardObj.icon}</span>
-            <div style="text-align: left;">
-              <div style="font-size: 11px; color: #7C3AED; font-weight: 900;">CARTA SORTEADA:</div>
-              <div style="font-size: 13px; font-weight: 1000; color: #0F172A;">${cardObj.name}</div>
+      if (sorteoInterval) clearInterval(sorteoInterval);
+
+      let spins = 0;
+      const totalSpins = stCards.length === 1 ? 4 : 12;
+      sorteoInterval = setInterval(() => {
+        const tmpId = stCards[Math.floor(Math.random() * stCards.length)];
+        const tmpCard = extremeCardsDB.find(c => c.id === tmpId);
+        if (tmpCard) {
+          box.innerHTML = `
+            <div class="sorteo-visual-wrap">
+              <div class="sorteo-thumb">${buildCardVisualHtml(tmpCard, true)}</div>
+              <div style="text-align:left; min-width:160px;">
+                <div style="font-size:11px; color:#7C3AED; font-weight:900;">🎲 SORTEANDO...</div>
+                <div style="font-size:15px; font-weight:1000; color:#0F172A;">${tmpCard.icon} ${tmpCard.name}</div>
+              </div>
             </div>
-          </div>
-        `;
-      }
+          `;
+        }
+        spins++;
+        if (spins >= totalSpins) {
+          clearInterval(sorteoInterval);
+          sorteoInterval = null;
+          const cartaId = stCards[Math.floor(Math.random() * stCards.length)];
+          const cardObj = extremeCardsDB.find(c => c.id === cartaId);
+          if (cardObj) {
+            box.innerHTML = `
+              <div class="sorteo-visual-wrap">
+                <div class="sorteo-thumb" onclick="openPlayModal('${cardObj.id}')" title="Tocar para ampliar">
+                  ${buildCardVisualHtml(cardObj, true)}
+                </div>
+                <div style="text-align:left; flex:1; min-width:170px; max-width:300px;">
+                  <div style="font-size:11px; color:#7C3AED; font-weight:900;">✨ CARTA SORTEADA (${cardObj.level}):</div>
+                  <div style="font-size:16px; font-weight:1000; color:#0F172A; margin-bottom:4px;">${cardObj.name}</div>
+                  <div style="font-size:11.5px; font-weight:700; color:#475569; margin-bottom:8px;">${cardObj.rule}</div>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button class="btn-card-ver" onclick="openPlayModal('${cardObj.id}')">🔍 VER</button>
+                    <button class="btn-card-give" style="background:#EF4444; border-bottom-color:#991B1B; flex:1;" onclick="consumeCard('${cardObj.id}', '${cardObj.name.replace(/'/g, "\\'")}')">💥 GASTAR</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+        }
+      }, 95);
     }
 
     window.consumeCard = function(cardId, cardName) {
@@ -1836,6 +1997,7 @@
           if (idx > -1) {
             st.cards.splice(idx, 1);
             saveState();
+            closeCardModal();
             renderCardsGrid();
             updateCardCount();
             showAlert(`💥 Carta "${cardName}" gastada y retirada del mazo exitosamente.`);
@@ -1850,8 +2012,8 @@
       if (titleEl) titleEl.innerText = `🎴 Mazo Oficial de Cartas — ${meta.label}`;
       const grid = document.getElementById('cardsGrid'); grid.innerHTML = '';
       const st = students[activeStudent]; ensureStudentData(st);
-      const stCards = st.cards || []; 
-      const isFamily = (isFamilyMode);
+      const stCards = st.cards || [];
+      const isFamily = isFamilyMode;
       const stageDeck = cardsByStage[currentStage] || [];
       if (stageDeck.length === 0) {
         grid.innerHTML = `
@@ -1859,7 +2021,7 @@
             <div style="font-size:34px; margin-bottom:8px;">${meta.icon}</div>
             <div style="font-size:15px; font-weight:900; margin-bottom:6px;">Cartas Extremas de Nivel ${meta.label}</div>
             <p style="font-size:12.5px; font-weight:700; color:#6D28D9; max-width:420px; margin:0 auto;">
-              Espacio reservado para el mazo de este nivel. Actualmente el mazo completo de 30 cartas está activo en <strong>⚪ Blanca</strong>.
+              Espacio reservado para el mazo de este nivel. Actualmente el mazo completo de 30 cartas ilustradas está activo en <strong>⚪ Blanca</strong>.
             </p>
           </div>
         `;
@@ -1869,32 +2031,35 @@
       if (activeCardFilter === 'inventory') list = stageDeck.filter(c => stCards.includes(c.id));
       else if (activeCardFilter !== 'all') list = stageDeck.filter(c => c.id.startsWith(activeCardFilter));
 
+      if (list.length === 0 && activeCardFilter === 'inventory') {
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align:center; padding:24px; background:#F8FAFC; border:2px dashed #CBD5E1; border-radius:16px; color:#475569; font-weight:800; font-size:13px;">
+            🎒 ${st.name} todavía no tiene cartas en su mazo. ¡Abrí un Sobre Sorpresa o entregale cartas desde "Todas"!
+          </div>
+        `;
+        return;
+      }
+
       list.forEach(c => {
         const isOwned = stCards.includes(c.id);
-        if(isFamily && !isOwned && activeCardFilter === 'inventory') return; 
-        
-        const cardEl = document.createElement('div'); 
+        if (isFamily && !isOwned && activeCardFilter === 'inventory') return;
+
+        const cardEl = document.createElement('div');
         cardEl.className = 'comic-card ' + (!isOwned && isFamily ? 'locked-card ' : '');
-        
+
         cardEl.innerHTML = `
           <div class="comic-card-head">
             <span class="comic-level-tag">${c.level}</span>
             <span style="font-size: 10px; font-weight: 900; color: ${isOwned ? '#10B981' : '#94A3B8'};">${isOwned ? '🟢 EN EL MAZO' : '🔒 NO LA TIENE'}</span>
-            <span class="comic-icon">${c.icon}</span>
           </div>
-          <div class="comic-card-title">${c.name}</div>
-          <div class="comic-rule-box">"${c.rule}"</div>
-          <div class="comic-meta-row" style="display:flex; justify-content:space-between; font-size:11px; font-weight:800; color:#64748B;">
-            <div>👤 ${c.que || 'Al rival'}</div>
-            <div>⏱️ ${c.quien || 'Todo el partido'}</div>
+          <div class="card-art-wrap" onclick="openPlayModal('${c.id}')" title="Tocar para ver en grande">
+            ${buildCardVisualHtml(c, false)}
           </div>
-          ${!isFamily && isOwned ? `
-            <div style="display:flex; gap:6px; margin-top:4px;">
-              <button class="btn-card-play" onclick="openPlayModal('${c.id}')">⚡ VER</button>
-              <button class="btn-card-give" style="background: #EF4444; border-bottom-color: #991B1B;" onclick="consumeCard('${c.id}', '${c.name}')">💥 GASTAR</button>
-            </div>
-          ` : ''}
-          ${!isFamily && !isOwned ? `<button class="btn-card-give" onclick="awardCardToStudent('${c.id}')">🎁 Entregar Carta</button>` : ''}
+          <div class="card-actions-row">
+            <button class="btn-card-ver" onclick="openPlayModal('${c.id}')">🔍 VER</button>
+            ${!isFamily && isOwned ? `<button class="btn-card-give" style="background:#EF4444; border-bottom-color:#991B1B; flex:1;" onclick="consumeCard('${c.id}', '${c.name.replace(/'/g, "\\'")}')">💥 GASTAR</button>` : ''}
+            ${!isFamily && !isOwned ? `<button class="btn-card-give" style="flex:1;" onclick="awardCardToStudent('${c.id}')">🎁 ENTREGAR</button>` : ''}
+          </div>
         `;
         grid.appendChild(cardEl);
       });
@@ -1903,132 +2068,242 @@
     function awardCardToStudent(cardId) {
       if (isFamilyMode) return showAlert("🔒 Modo Familia Activado.");
       const st = students[activeStudent]; ensureStudentData(st);
-      if (!st.cards.includes(cardId)) { st.cards.push(cardId); saveState(); showAlert(`🎉 ¡Carta agregada al mazo de ${st.name}!`); renderCardsGrid(); }
+      if (!st.cards.includes(cardId)) {
+        st.cards.push(cardId);
+        saveState();
+        closeCardModal();
+        showAlert(`🎉 ¡Carta entregada al mazo de ${st.name}!`);
+        renderCardsGrid();
+      }
     }
 
     function openPlayModal(cardId) {
       const card = extremeCardsDB.find(c => c.id === cardId);
+      if (!card) return;
+      const st = students[activeStudent]; ensureStudentData(st);
+      const isOwned = (st.cards || []).includes(card.id);
       const modal = document.getElementById('cardModal');
-      document.getElementById('cardModalBody').innerHTML = `<div style="font-size: 42px; margin-bottom: 4px;">${card.icon}</div><div style="font-size: 13px; font-weight: 900; color: #7C3AED; text-transform: uppercase;">${card.level}</div><h2 style="font-size: 20px; font-weight: 1000; color: #0F172A; text-transform: uppercase;">${card.name}</h2><div style="background: #F8FAFC; border: 2.5px dashed #6D28D9; border-radius: 14px; padding: 12px; font-size: 13px; font-weight: 800; color: #1E293B;">"${card.rule}"</div>`;
+      document.getElementById('cardModalTitle').innerText = `🎴 ${card.level} — ${card.name}`;
+      document.getElementById('cardModalBody').innerHTML = `
+        <div class="card-modal-img-wrap">
+          ${buildCardVisualHtml(card, false)}
+        </div>
+        <div style="display:flex; gap:8px; justify-content:center; margin-top:10px; flex-wrap:wrap;">
+          ${!isFamilyMode && isOwned ? `<button class="btn-card-give" style="background:#EF4444; border-bottom-color:#991B1B; flex:1;" onclick="consumeCard('${card.id}', '${card.name.replace(/'/g, "\\'")}')">💥 GASTAR CARTA</button>` : ''}
+          ${!isFamilyMode && !isOwned ? `<button class="btn-card-give" style="flex:1;" onclick="awardCardToStudent('${card.id}')">🎁 ENTREGAR CARTA A ${st.name.toUpperCase()}</button>` : ''}
+        </div>
+        <p style="font-size: 11px; font-weight: 800; color: #64748B; margin: 8px 0 0;">💡 Mostrá esta pantalla directo a los jugadores en cancha.</p>
+      `;
       modal.style.display = 'flex';
     }
 
     function closeCardModal() { document.getElementById('cardModal').style.display = 'none'; }
+
+    // --- MODAL DE REVELACIÓN 3D (SOBRE SORPRESA Y CONSERVA O CAMBIA) ---
+    window.openPackRevealModal = function(title, subtitle, cardObjs) {
+      document.getElementById('packModalTitle').innerText = title;
+      document.getElementById('packModalSubtitle').innerText = subtitle;
+      const grid = document.getElementById('packCardsGrid');
+      grid.innerHTML = '';
+      cardObjs.forEach((c, idx) => {
+        const slot = document.createElement('div');
+        slot.className = 'flip-slot';
+        slot.innerHTML = `
+          <div class="flip-card" id="packFlip_${idx}" onclick="flipPackCard(${idx})">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-back">
+                ${buildCardBackHtml()}
+              </div>
+              <div class="flip-face flip-front">
+                ${buildCardVisualHtml(c, false)}
+              </div>
+            </div>
+          </div>
+          <div class="tap-hint" id="packHint_${idx}">👆 Tocar para revelar</div>
+          <button id="packVer_${idx}" class="btn-card-ver" style="display:none; width:100%;" onclick="openPlayModal('${c.id}')">🔍 VER EN GRANDE</button>
+        `;
+        grid.appendChild(slot);
+      });
+      document.getElementById('btnRevealAllPack').style.display = cardObjs.length > 1 ? 'inline-block' : 'none';
+      document.getElementById('packModal').style.display = 'flex';
+    };
+
+    window.flipPackCard = function(idx) {
+      const el = document.getElementById('packFlip_' + idx);
+      if (el && !el.classList.contains('flipped')) {
+        el.classList.add('flipped');
+        const hint = document.getElementById('packHint_' + idx);
+        const btnVer = document.getElementById('packVer_' + idx);
+        if (hint) hint.style.display = 'none';
+        if (btnVer) btnVer.style.display = 'block';
+      }
+    };
+
+    window.revealAllPackCards = function() {
+      document.querySelectorAll('#packCardsGrid .flip-card').forEach((el, idx) => {
+        setTimeout(() => flipPackCard(idx), idx * 180);
+      });
+    };
+
+    window.closePackModal = function() {
+      document.getElementById('packModal').style.display = 'none';
+    };
 
     window.abrirSobre = function(cantidad, costo) {
       if (isFamilyMode) return showAlert("🔒 Modo Familia: Solo lectura. Entregá el celular al profesor para abrir sobres.");
       const st = students[activeStudent]; ensureStudentData(st);
       if (costo > 0) {
         if (getStudentBalance(activeStudent) < costo) {
-            return showAlert(`❌ Necesitas al menos ${costo} 🌟 para abrir este sobre especial.`);
+          return showAlert(`❌ Necesitas al menos ${costo} 🌟 para abrir este sobre especial.`);
         }
         st.spentStars = (st.spentStars || 0) + costo;
       }
-      
+
       let available = extremeCardsDB.filter(c => !(st.cards || []).includes(c.id));
-      if (available.length === 0) return showAlert("¡Impresionante! El alumno ya tiene TODAS las cartas del mazo.");
-      
+      if (available.length === 0) return showAlert("¡Impresionante! El alumno ya tiene TODAS las 30 cartas del mazo.");
+
       let obtenidas = [];
-      for(let i=0; i<cantidad; i++) {
-        if(available.length === 0) break;
+      for (let i = 0; i < cantidad; i++) {
+        if (available.length === 0) break;
         let idx = Math.floor(Math.random() * available.length);
         let carta = available[idx];
-        obtenidas.push(carta.icon + " " + carta.name);
+        obtenidas.push(carta);
         st.cards.push(carta.id);
-        available.splice(idx, 1); 
+        available.splice(idx, 1);
       }
-      
+
       saveState();
       renderCardsGrid();
       updateTotalsDisplay();
-      showAlert(`🎉 ¡SOBRE ABIERTO!\n\n${st.name} ha conseguido ${obtenidas.length} carta(s):\n\n- ${obtenidas.join('\n- ')}`);
-    }
+      openPackRevealModal(
+        `🎁 ¡SOBRE SORPRESA PARA ${st.name.toUpperCase()}!`,
+        `Conseguiste ${obtenidas.length} carta(s) nueva(s). Tocá cada dorso para darla vuelta 👇`,
+        obtenidas
+      );
+    };
 
     window.openTradeModal = function() {
       if (isFamilyMode) return showAlert("🔒 Modo Familia: Los trueques los debe autorizar el Profesor.");
       const st = students[activeStudent]; ensureStudentData(st);
-      if(!st.cards || st.cards.length === 0) return showAlert(`❌ ${st.name} no tiene cartas para ofrecer en un trueque.`);
+      if (!st.cards || st.cards.length === 0) return showAlert(`❌ ${st.name} no tiene cartas para ofrecer en un trueque.`);
       document.getElementById('tradeActiveName').innerText = st.name;
       document.getElementById('tradeModal').style.display = 'flex';
       updateTradeDropdowns();
-    }
-    window.closeTradeModal = function() { document.getElementById('tradeModal').style.display = 'none'; }
+    };
+    window.closeTradeModal = function() { document.getElementById('tradeModal').style.display = 'none'; };
+
+    window.updateTradeVisualPreview = function() {
+      const box = document.getElementById('tradeVisualPreview');
+      if (!box) return;
+      const cAId = document.getElementById('tradeCardA').value;
+      const cBId = document.getElementById('tradeCardB').value;
+      const cA = extremeCardsDB.find(c => c.id === cAId);
+      const cB = extremeCardsDB.find(c => c.id === cBId);
+
+      const htmlA = cA
+        ? `<div class="mini-card-preview" onclick="openPlayModal('${cA.id}')" title="Tocar para ver en grande">${buildCardVisualHtml(cA, true)}</div>`
+        : `<div class="mini-card-preview" style="display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#64748B;text-align:center;padding:6px;">Carta A</div>`;
+      const htmlB = cB
+        ? `<div class="mini-card-preview" onclick="openPlayModal('${cB.id}')" title="Tocar para ver en grande">${buildCardVisualHtml(cB, true)}</div>`
+        : `<div class="mini-card-preview" style="display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#64748B;text-align:center;padding:6px;">Elegí Alumno B</div>`;
+
+      box.innerHTML = `${htmlA}<div style="font-size:24px;">🔄</div>${htmlB}`;
+    };
 
     window.updateTradeDropdowns = function() {
-       const stA = students[activeStudent];
-       const selectCardA = document.getElementById('tradeCardA');
-       selectCardA.innerHTML = '';
-       stA.cards.forEach(cId => {
-           let cObj = extremeCardsDB.find(c => c.id === cId);
-           if(cObj) selectCardA.innerHTML += `<option value="${cId}">${cObj.icon} ${cObj.name}</option>`;
-       });
+      const stA = students[activeStudent];
+      const selectCardA = document.getElementById('tradeCardA');
+      selectCardA.innerHTML = '';
+      stA.cards.forEach(cId => {
+        let cObj = extremeCardsDB.find(c => c.id === cId);
+        if (cObj) selectCardA.innerHTML += `<option value="${cId}">${cObj.icon} ${cObj.name} (${cObj.level})</option>`;
+      });
 
-       const selectStudentB = document.getElementById('tradeStudentB');
-       selectStudentB.innerHTML = '<option value="">Selecciona alumno...</option>';
-       Object.keys(students).forEach(k => {
-           ensureStudentData(students[k]);
-           if(k !== activeStudent && students[k].cards && students[k].cards.length > 0) {
-               selectStudentB.innerHTML += `<option value="${k}">${students[k].avatar} ${students[k].name}</option>`;
-           }
-       });
-       updateTradeCardB();
-    }
+      const selectStudentB = document.getElementById('tradeStudentB');
+      selectStudentB.innerHTML = '<option value="">Selecciona alumno...</option>';
+      Object.keys(students).forEach(k => {
+        ensureStudentData(students[k]);
+        if (k !== activeStudent && students[k].cards && students[k].cards.length > 0) {
+          selectStudentB.innerHTML += `<option value="${k}">${students[k].avatar} ${students[k].name}</option>`;
+        }
+      });
+      updateTradeCardB();
+    };
 
     window.updateTradeCardB = function() {
-       const selectStudentB = document.getElementById('tradeStudentB').value;
-       const selectCardB = document.getElementById('tradeCardB');
-       selectCardB.innerHTML = '';
-       if(!selectStudentB) return;
-       students[selectStudentB].cards.forEach(cId => {
-           let cObj = extremeCardsDB.find(c => c.id === cId);
-           if(cObj) selectCardB.innerHTML += `<option value="${cId}">${cObj.icon} ${cObj.name}</option>`;
-       });
-    }
+      const selectStudentB = document.getElementById('tradeStudentB').value;
+      const selectCardB = document.getElementById('tradeCardB');
+      selectCardB.innerHTML = '';
+      if (!selectStudentB) { updateTradeVisualPreview(); return; }
+      students[selectStudentB].cards.forEach(cId => {
+        let cObj = extremeCardsDB.find(c => c.id === cId);
+        if (cObj) selectCardB.innerHTML += `<option value="${cId}">${cObj.icon} ${cObj.name} (${cObj.level})</option>`;
+      });
+      updateTradeVisualPreview();
+    };
 
     window.executeTrade = function() {
-       const stBKey = document.getElementById('tradeStudentB').value;
-       if(!stBKey) return showAlert("Selecciona un alumno para el trueque.");
-       const cardA = document.getElementById('tradeCardA').value;
-       const cardB = document.getElementById('tradeCardB').value;
-       
-       if(!cardA || !cardB) return showAlert("Faltan cartas por seleccionar.");
-       const stA = students[activeStudent];
-       const stB = students[stBKey];
+      const stBKey = document.getElementById('tradeStudentB').value;
+      if (!stBKey) return showAlert("Selecciona un alumno para el trueque.");
+      const cardA = document.getElementById('tradeCardA').value;
+      const cardB = document.getElementById('tradeCardB').value;
 
-       stA.cards = stA.cards.filter(c => c !== cardA); stA.cards.push(cardB);
-       stB.cards = stB.cards.filter(c => c !== cardB); stB.cards.push(cardA);
-       saveState(); renderCardsGrid(); closeTradeModal();
-       showAlert(`🤝 ¡TRUEQUE DIGITAL EXITOSO!\n\n${stA.name} y ${stB.name} han intercambiado sus cartas perfectamente.`);
-    }
+      if (!cardA || !cardB) return showAlert("Faltan cartas por seleccionar.");
+      const stA = students[activeStudent];
+      const stB = students[stBKey];
+
+      stA.cards = stA.cards.filter(c => c !== cardA); stA.cards.push(cardB);
+      stB.cards = stB.cards.filter(c => c !== cardB); stB.cards.push(cardA);
+      saveState(); renderCardsGrid(); closeTradeModal();
+      showAlert(`🤝 ¡TRUEQUE DIGITAL EXITOSO!\n\n${stA.name} y ${stB.name} han intercambiado sus cartas perfectamente.`);
+    };
+
+    window.updateDuelVisualPreview = function() {
+      const box = document.getElementById('duelVisualPreview');
+      if (!box) return;
+      const cId = document.getElementById('duelCard').value;
+      const cObj = extremeCardsDB.find(c => c.id === cId);
+      if (cObj) {
+        box.innerHTML = `<div class="mini-card-preview" style="width:130px; border-color:#EF4444;" onclick="openPlayModal('${cObj.id}')" title="Tocar para ver en grande">${buildCardVisualHtml(cObj, true)}</div>`;
+      } else {
+        box.innerHTML = '';
+      }
+    };
 
     window.openDuelModal = function() {
       if (isFamilyMode) return showAlert("🔒 Modo Familia Activado.");
       const st = students[activeStudent]; ensureStudentData(st);
-      if(!st.cards || st.cards.length === 0) return showAlert(`❌ ${st.name} no tiene cartas para arriesgar en el duelo.`);
+      if (!st.cards || st.cards.length === 0) return showAlert(`❌ ${st.name} no tiene cartas para arriesgar en el duelo.`);
       document.getElementById('duelModal').style.display = 'flex';
       const selectDuel = document.getElementById('duelCard'); selectDuel.innerHTML = '';
       st.cards.forEach(cId => {
-           let cObj = extremeCardsDB.find(c => c.id === cId);
-           if(cObj) selectDuel.innerHTML += `<option value="${cId}">${cObj.icon} ${cObj.name}</option>`;
+        let cObj = extremeCardsDB.find(c => c.id === cId);
+        if (cObj) selectDuel.innerHTML += `<option value="${cId}">${cObj.icon} ${cObj.name} (${cObj.level})</option>`;
       });
-    }
-    window.closeDuelModal = function() { document.getElementById('duelModal').style.display = 'none'; }
+      updateDuelVisualPreview();
+    };
+    window.closeDuelModal = function() { document.getElementById('duelModal').style.display = 'none'; };
 
     window.executeDuel = function() {
       const cardToRisk = document.getElementById('duelCard').value;
-      if(!cardToRisk) return;
+      if (!cardToRisk) return;
       const st = students[activeStudent];
-      st.cards = st.cards.filter(c => c !== cardToRisk); 
-      let available = extremeCardsDB.filter(c => !(st.cards || []).includes(c.id));
+      st.cards = st.cards.filter(c => c !== cardToRisk);
+      let available = extremeCardsDB.filter(c => !(st.cards || []).includes(c.id) && c.id !== cardToRisk);
       if (available.length > 0) {
-          let rnd = available[Math.floor(Math.random() * available.length)];
-          st.cards.push(rnd.id);
-          saveState(); renderCardsGrid(); closeDuelModal();
-          showAlert(`⚡ ¡DUELO COMPLETADO!\n\n${st.name} arriesgó su carta al mazo y obtuvo a cambio:\n\n✨ ${rnd.icon} ${rnd.name}`);
+        let rnd = available[Math.floor(Math.random() * available.length)];
+        st.cards.push(rnd.id);
+        saveState(); renderCardsGrid(); closeDuelModal();
+        openPackRevealModal(
+          `⚡ ¡CONSERVA O CAMBIA — ${st.name.toUpperCase()}!`,
+          `Arriesgaste tu carta al mazo... ¡Tocá el dorso para descubrir tu nueva carta! 👇`,
+          [rnd]
+        );
       } else {
-          st.cards.push(cardToRisk); showAlert("No hay más cartas libres en el mazo para realizar el duelo.");
+        st.cards.push(cardToRisk);
+        showAlert("No hay más cartas libres en el mazo para realizar el duelo.");
       }
-    }
+    };
 
     function toggleWarmupView() {
       document.querySelectorAll('.screen-content').forEach(el => el.style.display = 'none');
