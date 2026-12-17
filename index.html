@@ -271,6 +271,102 @@
     .sorteo-thumb { width: 110px; aspect-ratio: 2 / 3; border-radius: 12px; overflow: hidden; border: 3px solid #7C3AED; background: #F5F3FF; cursor: pointer; flex-shrink: 0; box-shadow: 0 6px 14px rgba(124,58,237,0.25); }
     .sorteo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
+  
+    /* === MEJORAS: RETO DEL DÍA AUTOMÁTICO + DESTELLO NIVEL COMPLETADO === */
+    .reto-dia-banner {
+      background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
+      border: 2.5px solid #F59E0B;
+      border-bottom: 5px solid #D97706;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .reto-dia-banner:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(245, 158, 11, 0.25); }
+    .reto-dia-banner.reto-done {
+      background: linear-gradient(135deg, #ECFDF5, #D1FAE5);
+      border-color: #10B981;
+      border-bottom-color: #059669;
+    }
+    .reto-dia-badge {
+      font-size: 10px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .reto-dia-badge.pending { background: #F59E0B; color: #FFFFFF; }
+    .reto-dia-badge.achieved { background: #10B981; color: #FFFFFF; }
+
+    @keyframes levelGoldenGlow {
+      0%, 100% { box-shadow: 0 0 12px rgba(250, 204, 21, 0.55), 0 0 24px rgba(16, 185, 129, 0.35); }
+      50% { box-shadow: 0 0 26px rgba(250, 204, 21, 0.95), 0 0 42px rgba(16, 185, 129, 0.65); }
+    }
+    @keyframes starPulseShine {
+      0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.8)); }
+      50% { transform: scale(1.12) rotate(6deg); filter: drop-shadow(0 0 18px rgba(250, 204, 21, 1)); }
+    }
+    .stage-badge.level-completed {
+      background: linear-gradient(135deg, #FEF9C3, #DCFCE7) !important;
+      border-color: #10B981 !important;
+      border-bottom-color: #059669 !important;
+      animation: levelGoldenGlow 2s infinite ease-in-out;
+      opacity: 1 !important;
+    }
+    .tri-card-completed {
+      border-color: #10B981 !important;
+      border-bottom-color: #059669 !important;
+      animation: levelGoldenGlow 2.4s infinite ease-in-out;
+    }
+    .level-complete-banner {
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #FFFFFF;
+      border: 3px solid #FDE047;
+      border-bottom: 6px solid #CA8A04;
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      animation: levelGoldenGlow 2s infinite ease-in-out;
+    }
+    .celebration-star-circle {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #34D399, #10B981 65%, #047857 100%);
+      border: 5px solid #FDE047;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      animation: starPulseShine 1.6s infinite ease-in-out;
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.8);
+    }
+    .toast-star-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #10B981;
+      border: 3px solid #FDE047;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      animation: starPulseShine 1.2s infinite ease-in-out;
+    }
+
   </style>
 </head>
 <body>
@@ -364,7 +460,8 @@
 
     <!-- PANTALLA PRINCIPAL -->
     <div class="screen-content" id="viewTechnical">
-      <div class="card-3d">
+      <div id="levelCompleteBannerWrap"></div>
+      <div class="card-3d" id="triangleCard">
         <div class="card-title">🔺 Triángulo de Coordinación</div>
         <div class="triangle-box">
           <svg class="tri-svg" viewBox="0 0 280 190">
@@ -400,6 +497,7 @@
           <div class="group-students-grid" id="groupStudentsGrid"></div>
         </div>
         <div id="individualView">
+          <div id="retoDiaBannerWrap"></div>
           <div class="skills-grid" id="filtersGrid"></div>
           <div id="activitiesList"></div>
         </div>
@@ -705,6 +803,19 @@
     </div>
   </div>
 
+
+  <!-- MODAL CELEBRACIÓN NIVEL BLANCO COMPLETADO -->
+  <div class="modal-overlay" id="levelCompleteModal" onclick="if(event.target===this) closeLevelCompleteModal()">
+    <div class="modal-card-box" style="border-color: #10B981; text-align: center; background: linear-gradient(180deg, #FFFBEB, #FFFFFF);">
+      <div class="celebration-star-circle">🌟</div>
+      <div style="font-size: 12px; font-weight: 900; color: #059669; letter-spacing: 1px; text-transform: uppercase;">✨ ¡FELICITACIONES! ✨</div>
+      <h3 id="levelCompleteTitle" style="color: #0F172A; font-weight: 1000; font-size: 20px; margin: 0;">¡NIVEL BLANCO COMPLETADO!</h3>
+      <p id="levelCompleteDesc" style="font-size: 13px; font-weight: 800; color: #334155; line-height: 1.45; margin: 0;"></p>
+      <button id="btnNotifyLevelComplete" onclick="notifyFamilyLevelComplete()" style="background: #128C7E; color: #FFFFFF; border: none; border-bottom: 4px solid #075E54; padding: 12px; border-radius: 14px; font-weight: 900; font-size: 14px; cursor: pointer; width: 100%;">📲 Informar a los Padres por WhatsApp</button>
+      <button class="btn-close-modal" style="background: #F59E0B; border-bottom-color: #D97706;" onclick="closeLevelCompleteModal()">🎾 ¡Seguir en cancha!</button>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // CONFIGURACIÓN DE CLAVES DE SEGURIDAD (EDITABLE EN 1 RENGLÓN)
@@ -851,13 +962,147 @@
     
     function getStudentBalance(stKey) { return getStudentEarnedStars(students[stKey]) - (students[stKey].spentStars || 0); }
 
+    function getDailyRetoInfo(stageKey) {
+      const stageData = database[stageKey] || {};
+      const flat = [];
+      Object.keys(stageData).forEach(catKey => {
+        (stageData[catKey] || []).forEach(item => {
+          flat.push({ item, catKey });
+        });
+      });
+      if (flat.length === 0) return null;
+      const now = new Date();
+      const dayNumber = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+      const offset = stageKey === 'celeste' ? 7 : 0;
+      const idx = (dayNumber + offset) % flat.length;
+      return flat[idx];
+    }
+
+    function updateDailyRetoForStage(stageKey) {
+      const info = getDailyRetoInfo(stageKey);
+      retoDelDiaId = info ? info.item.id : '';
+      return info;
+    }
+
+    window.goToRetoDelDia = function(catKey) {
+      if (!catKey) return;
+      currentFilter = catKey;
+      renderFilters();
+      renderActivities();
+    };
+
+    function renderRetoDiaBanner() {
+      const wrap = document.getElementById('retoDiaBannerWrap');
+      if (!wrap) return;
+      const info = updateDailyRetoForStage(currentStage);
+      const st = students[activeStudent];
+      if (!info || !st) { wrap.innerHTML = ''; return; }
+      ensureStudentData(st);
+      const isDone = (st.skillLevels[info.item.id] === 3);
+      const hoy = new Date();
+      const fechaTxt = `${String(hoy.getDate()).padStart(2,'0')}/${String(hoy.getMonth()+1).padStart(2,'0')}`;
+      wrap.innerHTML = `
+        <div class="reto-dia-banner ${isDone ? 'reto-done' : ''}" onclick="goToRetoDelDia('${info.catKey}')">
+          <div style="text-align:left; flex:1; min-width:180px;">
+            <div style="font-size:10.5px; font-weight:900; color:${isDone ? '#047857' : '#B45309'}; text-transform:uppercase;">🎯 RETO DEL DÍA (${fechaTxt}) • DOBLE 🌟</div>
+            <div style="font-size:14px; font-weight:1000; color:#0F172A; margin-top:2px;">${info.item.kid}</div>
+            <div style="font-size:11px; font-weight:700; color:#475569;">${info.item.meta} — Tocá para ir directo</div>
+          </div>
+          <span class="reto-dia-badge ${isDone ? 'achieved' : 'pending'}">${isDone ? '✅ YA LO LOGRÓ' : '🔥 PENDIENTE (x2 🌟)'}</span>
+        </div>
+      `;
+    }
+
+    function getBlancaProgress(st) {
+      const blancaData = database.blanca || {};
+      let total = 0, done = 0;
+      Object.keys(blancaData).forEach(cat => {
+        (blancaData[cat] || []).forEach(item => {
+          total++;
+          if (st && st.skillLevels && st.skillLevels[item.id] === 3) done++;
+        });
+      });
+      return { done, total };
+    }
+
+    window.closeLevelCompleteModal = function() {
+      const m = document.getElementById('levelCompleteModal');
+      if (m) m.style.display = 'none';
+    };
+
+    window.notifyFamilyLevelComplete = function() {
+      const st = students[activeStudent];
+      if (!st) return;
+      const totalStars = getStudentEarnedStars(st);
+      const msj = `🏆✨🟢🌟 *¡NIVEL BLANCO COMPLETADO!* 🌟🟢✨🏆\n\n🎾 ¡Felicitaciones *${st.name}*! Completó el 100% de las habilidades pretenísticas del *Nivel Blanco* (Manipular, Recibir y Proyectar).\n\n🌟 Estrellas acumuladas: *${totalStars} 🌟*\n\n— *Divertitenis* 🎾\n_"Jugar es lo más serio que hay"_`;
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msj)}`, '_blank');
+    };
+
+    function checkBlancaCompletion(st, allowPopup) {
+      if (!st) return;
+      ensureStudentData(st);
+      const { done, total } = getBlancaProgress(st);
+      const isComplete = (total > 0 && done === total);
+
+      const stgBadge = document.getElementById('stg-blanca');
+      const triCard = document.getElementById('triangleCard');
+      const bannerWrap = document.getElementById('levelCompleteBannerWrap');
+
+      if (stgBadge) stgBadge.classList.toggle('level-completed', isComplete);
+      if (triCard) triCard.classList.toggle('tri-card-completed', isComplete && currentStage === 'blanca');
+
+      if (bannerWrap) {
+        if (isComplete && currentStage === 'blanca') {
+          bannerWrap.innerHTML = `
+            <div class="level-complete-banner">
+              <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:200px;">
+                <div class="toast-star-badge" style="width:46px; height:46px; font-size:24px;">🌟</div>
+                <div>
+                  <div style="font-size:11px; font-weight:900; color:#FEF08A; text-transform:uppercase;">🏆 ¡NIVEL BLANCO 100% COMPLETADO!</div>
+                  <div style="font-size:14px; font-weight:1000;">${st.avatar} ${st.name} dominó las ${total} habilidades pretenísticas ✨</div>
+                </div>
+              </div>
+              ${!isFamilyMode ? `<button onclick="notifyFamilyLevelComplete()" style="background:#FFFFFF; color:#047857; border:none; border-bottom:4px solid #D1FAE5; padding:10px 14px; border-radius:12px; font-weight:900; font-size:12.5px; cursor:pointer; white-space:nowrap;">📲 Avisar a los Padres</button>` : ''}
+            </div>
+          `;
+        } else {
+          bannerWrap.innerHTML = '';
+        }
+      }
+
+      if (isComplete && allowPopup && !st.blancaCelebrated) {
+        st.blancaCelebrated = true;
+        saveState();
+        document.getElementById('levelCompleteTitle').innerText = `¡${st.name.toUpperCase()} COMPLETÓ EL NIVEL BLANCO!`;
+        document.getElementById('levelCompleteDesc').innerHTML = `${st.avatar} Alcanzó las <strong>${total}/${total} habilidades pretenísticas</strong> (Manipular, Recibir y Proyectar) y acumula <strong>${getStudentEarnedStars(st)} 🌟</strong>.`;
+        const btnNotify = document.getElementById('btnNotifyLevelComplete');
+        if (btnNotify) btnNotify.style.display = isFamilyMode ? 'none' : 'block';
+        document.getElementById('levelCompleteModal').style.display = 'flex';
+      } else if (!isComplete && st.blancaCelebrated) {
+        st.blancaCelebrated = false;
+        saveState();
+      }
+    }
+
     function notifyFamily(studentName, skillName, state) {
       const toast = document.createElement('div'); toast.className = 'toast-push';
-      toast.innerHTML = `<div class="toast-icon">⌚</div><div class="toast-text"><span class="toast-title">Aviso Preparado</span><span class="toast-desc">Abriendo WhatsApp... 🎾</span></div>`;
+      const iconHtml = state === 3
+        ? `<div class="toast-star-badge">🌟</div>`
+        : `<div class="toast-icon">${state === 2 ? '🟡' : '🔴'}</div>`;
+      toast.innerHTML = `${iconHtml}<div class="toast-text"><span class="toast-title">Aviso Divertitenis Listo</span><span class="toast-desc">Abriendo WhatsApp... 🎾</span></div>`;
       document.getElementById('notification-container').appendChild(toast);
       setTimeout(() => toast.classList.add('show'), 50); setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 400); }, 3000);
-      let msj = state===1 ? `Empezó a practicar: ${skillName}` : state===2 ? `Casi logra: ${skillName}!` : `¡LOGRÓ: ${skillName}! 🌟`;
-      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent('🎾 '+studentName+': '+msj)}`, '_blank');
+
+      let msj = '';
+      if (state === 3) {
+        msj = `🟢🌟✨ *¡LOGRADO!* ✨🌟🟢\n\n🎾 *${studentName}* alcanzó el objetivo:\n👉 *${skillName}*\n\n¡Sumó una nueva estrella dorada en cancha! 🌟`;
+      } else if (state === 2) {
+        msj = `🟡✨ *¡CASI LA TENÉS!* ✨🟡\n\n🎾 *${studentName}* está muy cerca de lograr:\n👉 *${skillName}*\n\n¡Un pasito más y llega a la estrella dorada! 💪`;
+      } else {
+        msj = `🔴🎾 *¡EN PRÁCTICA!* 🎾🔴\n\n*${studentName}* empezó a trabajar:\n👉 *${skillName}*\n\n¡Paso a paso se construye en cancha! 💪`;
+      }
+      msj += `\n\n— *Divertitenis* 🎾\n_"Jugar es lo más serio que hay"_`;
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msj)}`, '_blank');
     }
 
     window.clickCocarda = function(itemId) {
@@ -869,6 +1114,7 @@
       saveState();
       renderActivities();
       if (document.getElementById('viewEjercicios').style.display !== 'none') renderEjercicios();
+      checkBlancaCompletion(st, true);
     };
 
     const tiendaDB = {
@@ -1256,6 +1502,7 @@
 
       document.getElementById('currentStageText').innerText = title;
       updateStageButtonsUI();
+      updateDailyRetoForStage(stageKey);
       currentFilter = Object.keys(database[stageKey] || {})[0] || '';
 
       if (wasInEjercicios) {
@@ -1604,8 +1851,10 @@
         row.appendChild(btnCheck); row.appendChild(content); list.appendChild(row);
       });
 
+      renderRetoDiaBanner();
       updateTotalsDisplay();
       updateTriangleStats();
+      checkBlancaCompletion(st, false);
     }
 
     function changeActiveStudent() {
@@ -2464,14 +2713,27 @@
     function toggleStudentDrillInRound(stKey, drillId) {
       if (isFamilyMode) return showAlert("🔒 Modo Familia Activado.");
       if (!students[stKey].skillLevels) students[stKey].skillLevels = {};
-      students[stKey].skillLevels[drillId] = (students[stKey].skillLevels[drillId] === 3) ? 0 : 3;
+      const newVal = (students[stKey].skillLevels[drillId] === 3) ? 0 : 3;
+      students[stKey].skillLevels[drillId] = newVal;
+      if (newVal === 3 && drillId === retoDelDiaId) {
+        students[stKey].bonusStars = (students[stKey].bonusStars || 0) + 1;
+      }
       saveState(); renderGroupStudentsGrid();
+      if (stKey === activeStudent) checkBlancaCompletion(students[stKey], true);
     }
 
     function markRoundAllDone() {
       if (isFamilyMode) return showAlert("🔒 Modo Familia Activado.");
-      Object.keys(students).forEach(stKey => { if (!students[stKey].skillLevels) students[stKey].skillLevels = {}; students[stKey].skillLevels[currentRoundDrillId] = 3; });
+      Object.keys(students).forEach(stKey => {
+        if (!students[stKey].skillLevels) students[stKey].skillLevels = {};
+        const wasDone = (students[stKey].skillLevels[currentRoundDrillId] === 3);
+        students[stKey].skillLevels[currentRoundDrillId] = 3;
+        if (!wasDone && currentRoundDrillId === retoDelDiaId) {
+          students[stKey].bonusStars = (students[stKey].bonusStars || 0) + 1;
+        }
+      });
       saveState(); renderGroupStudentsGrid();
+      checkBlancaCompletion(students[activeStudent], true);
     }
 
     function openNewStudentModal() { document.getElementById('newStudentModal').style.display = 'flex'; }
