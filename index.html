@@ -1469,14 +1469,102 @@
       { id: "xxs5_6", level: "XXS 5", name: "No la quiero!!", rule: "Cancela el efecto de una carta de su elección.", que: "Al poseedor de la carta", quien: "En cualquier momento", cuando: "Anulación", icon: "🚫", img: "6ta Carta Nivel XXS 5 Blanco.jpeg" }
     ];
 
+    const celesteCardsDB = [
+      // XS 1 (6 cartas — atención: archivos con "nivel" en minúscula)
+      { id: "xs1_1", level: "XS 1", name: "¡CAMBIO-CAMBIO!", rule: "Alternar cada golpe: uno de drive y el siguiente de revés (sin repetir lado).", que: "Al rival.", quien: "Al rival.", cuando: "Durante 3 puntos.", icon: "🔄", img: "1ra Carta nivel XS 1 Celeste.jpeg" },
+      { id: "xs1_2", level: "XS 1", name: "¡DOS MANOS!", rule: "Golpear con las 2 manos juntas (de revés, de abajo, de drive, etc.).", que: "Al rival.", quien: "Al rival.", cuando: "Durante 3 puntos.", icon: "🤲", img: "2da Carta nivel XS 1 Celeste.jpeg" },
+      { id: "xs1_3", level: "XS 1", name: "¡EN LA ESQUINA!", rule: "Comenzar cada punto desde una esquina del fondo, cambiando de esquina en cada punto.", que: "Al rival.", quien: "Al rival.", cuando: "Durante todo el partido.", icon: "📐", img: "3ra Carta nivel XS 1 Celeste.jpeg" },
+      { id: "xs1_4", level: "XS 1", name: "¡MALA MANO!", rule: "Sostener la raqueta y golpear todo el tiempo usando solo la mano no hábil.", que: "Al rival.", quien: "Al rival.", cuando: "Durante 1 punto.", icon: "🤹", img: "4ta Carta nivel XS 1 Celeste.jpeg" },
+      { id: "xs1_5", level: "XS 1", name: "¡NO VALE CUCHARITA!", rule: "Prohibido sacar de cucharita (de abajo hacia arriba). Debés sacar golpeando de costado.", que: "Al rival.", quien: "Al rival.", cuando: "Durante 3 puntos consecutivos.", icon: "🚫", img: "5ta Carta nivel XS 1 Celeste.jpeg" },
+      { id: "xs1_6", level: "XS 1", name: "¡UNA MANO!", rule: "Golpear siempre con UNA sola mano en la raqueta (sin apoyar la otra), de ambos lados.", que: "Al rival.", quien: "Al rival.", cuando: "Durante 3 puntos.", icon: "✋", img: "6ta Carta nivel XS 1 Celeste.jpeg" },
+
+      // XS 2 (6 cartas)
+      { id: "xs2_1", level: "XS 2", name: "¡AQUÍ VOLVÉ!", rule: "Tras cada golpe, debés volver y recuperarte en la zona marcada en el fondo (izq., centro o der.).", que: "Al rival.", quien: "Al rival.", cuando: "Durante 3 puntos.", icon: "🎯", img: "1ra Carta Nivel XS 2 Celeste.jpeg" },
+      { id: "xs2_2", level: "XS 2", name: "¡EN UN PIE!", rule: "Golpear apoyado en un solo pie: 1.º el de atrás y en el siguiente golpe el de adelante.", que: "Al rival.", quien: "Al rival.", cuando: "Durante 3 puntos.", icon: "🦩", img: "2da Carta Nivel XS 2 Celeste.jpeg" },
+      { id: "xs2_3", level: "XS 2", name: "¡HACIA LA CIMA!", rule: "Avanzar hacia la red antes de cada golpe. Si llegás a la red, retrocedés y volvés a subir.", que: "Al rival.", quien: "Al rival.", cuando: "Durante 3 puntos.", icon: "⛰️", img: "3ra Carta Nivel XS 2 Celeste.jpeg" },
+      { id: "xs2_4", level: "XS 2", name: "¡LA ESTATUA!", rule: "Quedarte congelado en la pose final del golpe hasta que la pelota pase la red.", que: "Al rival.", quien: "Al rival.", cuando: "Durante 3 puntos.", icon: "🗿", img: "4ta Carta Nivel XS 2 Celeste.jpeg" },
+      { id: "xs2_5", level: "XS 2", name: "¡PASOS ATRÁS!", rule: "Retroceder y golpear cada pelota recién después de que dé 2 piques en el suelo.", que: "Al rival.", quien: "Al rival.", cuando: "Durante 3 puntos.", icon: "👣", img: "5ta Carta Nivel XS 2 Celeste.jpeg" },
+      { id: "xs2_6", level: "XS 2", name: "¡SIN LAS MANOS!", rule: "Mientras el sacador no golpee la pelota, debés dejar tu raqueta apoyada en el suelo.", que: "Al rival (receptor).", quien: "Al rival (receptor).", cuando: "Durante 3 puntos al recibir.", icon: "🙌", img: "6ta Carta Nivel XS 2 Celeste.jpeg" },
+
+      // XS 3 (6 cartas)
+      { id: "xs3_1", level: "XS 3", name: "¡3 SAQUES!", rule: "Tenés 3 intentos de saque por punto en vez de 2 (2 normales + 1 extra).", que: "Al poseedor de la carta.", quien: "Al poseedor de la carta.", cuando: "Durante 4 puntos con tu saque.", icon: "🎾", img: "1ra Carta Nivel XS 3 Celeste.jpeg" },
+      { id: "xs3_2", level: "XS 3", name: "¡BOOMERANG!", rule: "Si devolvés el saque y el sacador no logra tocar la pelota, ganás 3 puntos.", que: "Al poseedor de la carta.", quien: "Al poseedor de la carta.", cuando: "Durante 4 puntos al recibir.", icon: "🪃", img: "2da Carta Nivel XS 3 Celeste.jpeg" },
+      { id: "xs3_3", level: "XS 3", name: "¡EL MURO!", rule: "Si pasás 4 pelotas seguidas dentro del campo rival, ganás el punto automáticamente.", que: "Al poseedor de la carta.", quien: "Al poseedor de la carta.", cuando: "Durante 4 puntos.", icon: "🧱", img: "3ra Carta Nivel XS 3 Celeste.jpeg" },
+      { id: "xs3_4", level: "XS 3", name: "¡LA RED VALE!", rule: "Si tu saque toca la red y pasa al cuadro rival (LET), el punto sigue en juego.", que: "Al poseedor de la carta.", quien: "Al poseedor de la carta.", cuando: "Durante todo el partido con tu saque.", icon: "🕸️", img: "4ta Carta Nivel XS 3 Celeste.jpeg" },
+      { id: "xs3_5", level: "XS 3", name: "¡SAQUE MORTAL!", rule: "Si metés un saque ganador (ACE) sin que el rival la toque, vale 2 puntos.", que: "Al poseedor de la carta.", quien: "Al poseedor de la carta.", cuando: "Durante 4 puntos con tu saque.", icon: "⚡", img: "5ta Carta Nivel XS 3 Celeste.jpeg" },
+      { id: "xs3_6", level: "XS 3", name: "¡SOSTENER EL PELOTEO!", rule: "Quien gane el punto suma tantos puntos como golpes se hayan dado en el peloteo.", que: "Al poseedor de la carta.", quien: "Al poseedor de la carta.", cuando: "1 sola vez en el partido.", icon: "🔥", img: "6ta Carta Nivel XS 3 Celeste.jpeg" },
+
+      // XS 4 (6 cartas)
+      { id: "xs4_1", level: "XS 4", name: "¡APUNTEN, FUEGO!", rule: "Colocás un cuadrado de 4 flejes en el campo rival. Sumás 1 punto extra cada vez que la pelota toca esa zona.", que: "Al poseedor de la carta.", quien: "Al poseedor de la carta.", cuando: "Durante 4 puntos al recibir.", icon: "🎯", img: "1ra Carta Nivel XS 4 Celeste.jpeg" },
+      { id: "xs4_2", level: "XS 4", name: "¡ARMA LETAL!", rule: "Elegís derecha o revés: si metés un gol en el arco o objetivo del rival con ese golpe, vale 2 puntos.", que: "Al poseedor de la carta.", quien: "Al poseedor de la carta.", cuando: "Para el siguiente punto.", icon: "💥", img: "2da Carta Nivel XS 4 Celeste.jpeg" },
+      { id: "xs4_3", level: "XS 4", name: "¡BANG BANG!", rule: "Si gritás '¡Bang Bang!' y hacés un tiro ganador vale 3 puntos; si te la devuelven, perdés el punto.", que: "Al poseedor de la carta.", quien: "Al poseedor de la carta.", cuando: "Durante 3 puntos.", icon: "💣", img: "3ra Carta Nivel XS 4 Celeste.jpeg" },
+      { id: "xs4_4", level: "XS 4", name: "¡FLASH DE DERECHA!", rule: "Cada punto que ganes con un golpe de derecha vale 2 puntos.", que: "Al poseedor de la carta.", quien: "Al poseedor de la carta.", cuando: "Durante 3 puntos.", icon: "⚡", img: "4ta Carta Nivel XS 4 Celeste.jpeg" },
+      { id: "xs4_5", level: "XS 4", name: "¡LÁSER DE REVÉS!", rule: "Cada punto que ganes con un golpe de revés vale 2 puntos.", que: "Al poseedor de la carta.", quien: "Al poseedor de la carta.", cuando: "Durante 3 puntos.", icon: "🔦", img: "5ta Carta Nivel XS 4 Celeste.jpeg" },
+      { id: "xs4_6", level: "XS 4", name: "¡PENAL DE SAQUE!", rule: "Podés sacar desde adentro de la cancha (primera línea del callejón de dobles).", que: "Al poseedor de la carta.", quien: "Al poseedor de la carta.", cuando: "Durante 4 puntos con tu saque.", icon: "🥅", img: "6ta Carta Nivel XS 4 Celeste.jpeg" },
+
+      // XS 5 (6 cartas)
+      { id: "xs5_1", level: "XS 5", name: "¡APOYOS ABIERTOS!", rule: "Todos los golpes se realizan con apoyos abiertos o semiabiertos (pies de frente a la red).", que: "Para los dos jugadores.", quien: "Para los dos jugadores.", cuando: "Durante 4 puntos.", icon: "🦶", img: "1ra Carta Nivel XS 5 Celeste.jpeg" },
+      { id: "xs5_2", level: "XS 5", name: "¡APOYOS CERRADOS!", rule: "Todos los golpes se realizan con apoyos cerrados o lineales (cuerpo de costado a la red).", que: "Para los dos jugadores.", quien: "Para los dos jugadores.", cuando: "Durante 4 puntos.", icon: "👟", img: "2da Carta Nivel XS 5 Celeste.jpeg" },
+      { id: "xs5_3", level: "XS 5", name: "¡CONTROLA Y SORPRENDE!", rule: "Frenás la pelota con las cuerdas de la raqueta, la hacés picar sobre ellas y luego la golpeás hacia el campo rival.", que: "Para los dos jugadores.", quien: "Para los dos jugadores.", cuando: "Durante 4 puntos.", icon: "🪄", img: "3ra Carta Nivel XS 5 Celeste.jpeg" },
+      { id: "xs5_4", level: "XS 5", name: "¡LEVANTA LA RED!", rule: "La red se eleva 20 cm (tiros con más altura).", que: "A los dos jugadores.", quien: "A los dos jugadores.", cuando: "Durante el final del juego o set.", icon: "⬆️", img: "4ta Carta Nivel XS 5 Celeste.jpeg" },
+      { id: "xs5_5", level: "XS 5", name: "¡SÚPER TIE BREAK!", rule: "El partido pasa a definirse a un Súper Tie Break: gana quien llegue a 10 puntos.", que: "A los dos jugadores.", quien: "A los dos jugadores.", cuando: "A lo largo del partido.", icon: "🏆", img: "5ta Carta Nivel XS 5 Celeste.jpeg" },
+      { id: "xs5_6", level: "XS 5", name: "¡RENUNCIA O TRIPLICA!", rule: "El siguiente punto vale 3 (Vale X 3).", que: "Para los dos jugadores.", quien: "Para los dos jugadores.", cuando: "Solo se puede usar una vez.", icon: "✖️", img: "6ta Carta Nivel XS 5 Celeste.jpeg" },
+
+      // XS 6 (6 cartas)
+      { id: "xs6_1", level: "XS 6", name: "¡BONUS +1!", rule: "El jugador suma 1 punto a su puntaje.", que: "Al poseedor de la carta.", quien: "Al poseedor de la carta.", cuando: "Se puede jugar en cualquier momento.", icon: "➕", img: "1ra Carta Nivel XS 6 Celeste.jpeg" },
+      { id: "xs6_2", level: "XS 6", name: "¡CAMBIO CAMBIO!", rule: "Los jugadores cambian su puntaje.", que: "Para los dos jugadores.", quien: "Para los dos jugadores.", cuando: "Se puede jugar en cualquier momento.", icon: "🔀", img: "2da Carta Nivel XS 6 Celeste.jpeg" },
+      { id: "xs6_3", level: "XS 6", name: "¡ESPEJITO ESPEJITO!", rule: "Devuelve el efecto de una carta.", que: "Al poseedor de la carta.", quien: "Al poseedor de la carta.", cuando: "Se puede jugar en cualquier momento.", icon: "🪞", img: "3ra Carta Nivel XS 6 Celeste.jpeg" },
+      { id: "xs6_4", level: "XS 6", name: "¡MI MÁS PRECIADO TESORO!", rule: "Los jugadores intercambian sus tarjetas.", que: "Para los dos jugadores.", quien: "Para los dos jugadores.", cuando: "Se puede jugar en cualquier momento.", icon: "💎", img: "4ta Carta Nivel XS 6 Celeste.jpeg" },
+      { id: "xs6_5", level: "XS 6", name: "¡¿POR QUÉ A MÍ?!", rule: "Le permite restar 1 punto al rival.", que: "Al rival.", quien: "Al rival.", cuando: "Se puede jugar en cualquier momento.", icon: "➖", img: "5ta Carta Nivel XS 6 Celeste.jpeg" },
+      { id: "xs6_6", level: "XS 6", name: "¡FUERA EL EFECTO!", rule: "Anula o cancela el efecto de cualquier carta.", que: "Al poseedor de la carta.", quien: "Al poseedor de la carta.", cuando: "Cuando se juega una carta con efecto.", icon: "🚫", img: "6ta Carta Nivel XS 6 Celeste.jpeg" }
+    ];
+
     const cardsByStage = {
       blanca: extremeCardsDB,
-      celeste: [],
+      celeste: celesteCardsDB,
       roja: [],
       naranja: [],
       verde: [],
       amarilla: []
     };
+
+    const cardSubfiltersByStage = {
+      blanca: [
+        { key: 'xxs1', label: '⚪ XXS 1' },
+        { key: 'xxs2', label: '⚪ XXS 2' },
+        { key: 'xxs3', label: '⚪ XXS 3' },
+        { key: 'xxs4', label: '⚪ XXS 4' },
+        { key: 'xxs5', label: '⚪ XXS 5' }
+      ],
+      celeste: [
+        { key: 'xs1', label: '🩵 XS 1' },
+        { key: 'xs2', label: '🩵 XS 2' },
+        { key: 'xs3', label: '🩵 XS 3' },
+        { key: 'xs4', label: '🩵 XS 4' },
+        { key: 'xs5', label: '🩵 XS 5' },
+        { key: 'xs6', label: '🩵 XS 6' }
+      ]
+    };
+
+    function getAllCardsDB() {
+      return Object.values(cardsByStage).reduce((acc, arr) => acc.concat(arr || []), []);
+    }
+
+    function findCardById(cardId) {
+      return getAllCardsDB().find(c => c.id === cardId);
+    }
+
+    function getActiveStageDeck() {
+      return cardsByStage[currentStage] || [];
+    }
+
+    function getDeckForCardId(cardId) {
+      for (const stageKey of Object.keys(cardsByStage)) {
+        const deck = cardsByStage[stageKey] || [];
+        if (deck.some(c => c.id === cardId)) return deck;
+      }
+      return getActiveStageDeck();
+    }
 
     function initStudentSelector() {
       const select = document.getElementById('selectStudent');
@@ -1526,9 +1614,11 @@
       updateDailyRetoForStage(stageKey);
       currentFilter = Object.keys(database[stageKey] || {})[0] || '';
 
+      activeCardFilter = 'all';
       if (wasInEjercicios) {
         renderEjercicios();
       } else if (wasInCards) {
+        renderCardFilterPills();
         renderCardsGrid();
       } else {
         document.querySelectorAll('.screen-content').forEach(el => el.style.display = 'none');
@@ -2076,7 +2166,7 @@
             <div style="font-size:34px; margin-bottom:8px;">${meta.icon}</div>
             <div style="font-size:15px; font-weight:900; color:#0F172A; margin-bottom:6px;">Ejercicios y Croquis de Nivel ${meta.label}</div>
             <p style="font-size:12.5px; font-weight:700; color:#64748B; max-width:420px; margin:0 auto;">
-              Espacio preparado para cargar los ejercicios y croquis de este nivel. Actualmente el banco completo de 20 ejercicios con croquis está activo en <strong>⚪ Blanca</strong>.
+              Espacio preparado para cargar los ejercicios y croquis de este nivel. Actualmente los bancos completos de 20 ejercicios con croquis están activos en <strong>⚪ Blanca</strong> y <strong>🩵 Celeste</strong>.
             </p>
           </div>
         `;
@@ -2133,27 +2223,55 @@
       updateTotalsDisplay();
     }
 
+    function renderCardFilterPills() {
+      const container = document.getElementById('cardFilterPills');
+      if (!container) return;
+      const stageDeck = getActiveStageDeck();
+      const subfilters = cardSubfiltersByStage[currentStage] || [];
+      const validKeys = ['all', 'inventory', ...subfilters.map(s => s.key)];
+      if (!validKeys.includes(activeCardFilter)) activeCardFilter = 'all';
+
+      let pillsHtml = `
+        <button class="filter-pill ${activeCardFilter === 'all' ? 'active' : ''}" id="cbtn-all" onclick="setCardFilter('all')">🌟 Todas (${stageDeck.length})</button>
+        <button class="filter-pill ${activeCardFilter === 'inventory' ? 'active' : ''}" id="cbtn-inventory" onclick="setCardFilter('inventory')">🎒 Del Alumno</button>
+      `;
+      subfilters.forEach(sf => {
+        pillsHtml += `<button class="filter-pill ${activeCardFilter === sf.key ? 'active' : ''}" id="cbtn-${sf.key}" onclick="setCardFilter('${sf.key}')">${sf.label}</button>`;
+      });
+      container.innerHTML = pillsHtml;
+    }
+
     function toggleCardsView() {
       document.querySelectorAll('.screen-content').forEach(el => el.style.display = 'none');
       document.getElementById('viewCards').style.display = 'flex';
+      renderCardFilterPills();
       renderCardsGrid();
     }
 
     function setCardFilter(cat) {
       activeCardFilter = cat;
-      document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
-      let btn = document.getElementById('cbtn-' + cat);
-      if(btn) btn.classList.add('active');
+      renderCardFilterPills();
       renderCardsGrid();
     }
 
     window.fixCardImg = function(img) {
       let t = parseInt(img.getAttribute('data-try') || '0', 10);
-      let base = (img.getAttribute('data-base') || '').replace(/\.(jpg|jpeg|png)$/i, '');
-      const exts = [' .jpeg', '.jpg', '.JPG', '.JPEG', '.png', '.PNG'];
-      if (t < exts.length) {
+      let orig = img.getAttribute('data-base') || '';
+      let base = orig.replace(/\.(jpg|jpeg|png)$/i, '');
+      let altCase = base.includes(' nivel ') ? base.replace(' nivel ', ' Nivel ') : base.replace(' Nivel ', ' nivel ');
+      const candidates = [
+        altCase + '.jpeg',
+        base + ' .jpeg',
+        base + '.jpg',
+        base + '.JPG',
+        base + '.JPEG',
+        altCase + '.jpg',
+        base + '.png',
+        base + '.PNG'
+      ];
+      if (t < candidates.length) {
         img.setAttribute('data-try', String(t + 1));
-        img.src = encodeURI(base + exts[t]);
+        img.src = encodeURI(candidates[t]);
       } else {
         img.onerror = null;
         img.style.display = 'none';
@@ -2179,7 +2297,7 @@
 
     function buildCardVisualHtml(c, compact) {
       return `
-        <img src="${encodeURI(c.img)}" data-base="${c.img}" data-try="0" alt="${c.name}" onerror="fixCardImg(this)">
+        <img src="${encodeURI(c.img)}" data-base="${c.img}" data-try="0" alt="${c.name}" loading="lazy" decoding="async" onerror="fixCardImg(this)">
         <div class="card-art-fallback">
           <div class="fb-icon">${c.icon}</div>
           <div class="fb-title">${c.name}</div>
@@ -2206,10 +2324,12 @@
     function sortearCartaJusta() {
       if (isFamilyMode) return showAlert("🔒 Modo Familia Activado.");
       const st = students[activeStudent]; ensureStudentData(st);
-      const stCards = st.cards || [];
+      const stageDeck = getActiveStageDeck();
+      const stCardsAll = st.cards || [];
+      const stCards = stageDeck.length > 0 ? stCardsAll.filter(id => stageDeck.some(c => c.id === id)) : stCardsAll;
       const box = document.getElementById('resultadoSorteoAlAzar');
       if (stCards.length === 0) {
-        box.innerHTML = `⚠️ ${st.name} no tiene cartas en su mazo todavía. ¡Entregale algunas o abrí un Sobre Sorpresa!`;
+        box.innerHTML = `⚠️ ${st.name} no tiene cartas de este nivel en su mazo todavía. ¡Entregale algunas o abrí un Sobre Sorpresa!`;
         return;
       }
       if (sorteoInterval) clearInterval(sorteoInterval);
@@ -2218,7 +2338,7 @@
       const totalSpins = stCards.length === 1 ? 4 : 12;
       sorteoInterval = setInterval(() => {
         const tmpId = stCards[Math.floor(Math.random() * stCards.length)];
-        const tmpCard = extremeCardsDB.find(c => c.id === tmpId);
+        const tmpCard = findCardById(tmpId);
         if (tmpCard) {
           box.innerHTML = `
             <div class="sorteo-visual-wrap">
@@ -2235,7 +2355,7 @@
           clearInterval(sorteoInterval);
           sorteoInterval = null;
           const cartaId = stCards[Math.floor(Math.random() * stCards.length)];
-          const cardObj = extremeCardsDB.find(c => c.id === cartaId);
+          const cardObj = findCardById(cartaId);
           if (cardObj) {
             box.innerHTML = `
               <div class="sorteo-visual-wrap">
@@ -2291,7 +2411,7 @@
             <div style="font-size:34px; margin-bottom:8px;">${meta.icon}</div>
             <div style="font-size:15px; font-weight:900; margin-bottom:6px;">Cartas Extremas de Nivel ${meta.label}</div>
             <p style="font-size:12.5px; font-weight:700; color:#6D28D9; max-width:420px; margin:0 auto;">
-              Espacio reservado para el mazo de este nivel. Actualmente el mazo completo de 30 cartas ilustradas está activo en <strong>⚪ Blanca</strong>.
+              Espacio reservado para el mazo de este nivel. Actualmente los mazos ilustrados completos están activos en <strong>⚪ Blanca (30 cartas)</strong> y <strong>🩵 Celeste (36 cartas)</strong>.
             </p>
           </div>
         `;
@@ -2348,7 +2468,7 @@
     }
 
     function openPlayModal(cardId) {
-      const card = extremeCardsDB.find(c => c.id === cardId);
+      const card = findCardById(cardId);
       if (!card) return;
       const st = students[activeStudent]; ensureStudentData(st);
       const isOwned = (st.cards || []).includes(card.id);
@@ -2429,8 +2549,10 @@
         st.spentStars = (st.spentStars || 0) + costo;
       }
 
-      let available = extremeCardsDB.filter(c => !(st.cards || []).includes(c.id));
-      if (available.length === 0) return showAlert("¡Impresionante! El alumno ya tiene TODAS las 30 cartas del mazo.");
+      const stageDeck = getActiveStageDeck();
+      if (stageDeck.length === 0) return showAlert("Todavía no hay cartas cargadas en este nivel.");
+      let available = stageDeck.filter(c => !(st.cards || []).includes(c.id));
+      if (available.length === 0) return showAlert(`¡Impresionante! El alumno ya tiene TODAS las ${stageDeck.length} cartas de este nivel.`);
 
       let obtenidas = [];
       for (let i = 0; i < cantidad; i++) {
@@ -2467,8 +2589,8 @@
       if (!box) return;
       const cAId = document.getElementById('tradeCardA').value;
       const cBId = document.getElementById('tradeCardB').value;
-      const cA = extremeCardsDB.find(c => c.id === cAId);
-      const cB = extremeCardsDB.find(c => c.id === cBId);
+      const cA = findCardById(cAId);
+      const cB = findCardById(cBId);
 
       const htmlA = cA
         ? `<div class="mini-card-preview" onclick="openPlayModal('${cA.id}')" title="Tocar para ver en grande">${buildCardVisualHtml(cA, true)}</div>`
@@ -2485,7 +2607,7 @@
       const selectCardA = document.getElementById('tradeCardA');
       selectCardA.innerHTML = '';
       stA.cards.forEach(cId => {
-        let cObj = extremeCardsDB.find(c => c.id === cId);
+        let cObj = findCardById(cId);
         if (cObj) selectCardA.innerHTML += `<option value="${cId}">${cObj.icon} ${cObj.name} (${cObj.level})</option>`;
       });
 
@@ -2506,7 +2628,7 @@
       selectCardB.innerHTML = '';
       if (!selectStudentB) { updateTradeVisualPreview(); return; }
       students[selectStudentB].cards.forEach(cId => {
-        let cObj = extremeCardsDB.find(c => c.id === cId);
+        let cObj = findCardById(cId);
         if (cObj) selectCardB.innerHTML += `<option value="${cId}">${cObj.icon} ${cObj.name} (${cObj.level})</option>`;
       });
       updateTradeVisualPreview();
@@ -2532,7 +2654,7 @@
       const box = document.getElementById('duelVisualPreview');
       if (!box) return;
       const cId = document.getElementById('duelCard').value;
-      const cObj = extremeCardsDB.find(c => c.id === cId);
+      const cObj = findCardById(cId);
       if (cObj) {
         box.innerHTML = `<div class="mini-card-preview" style="width:130px; border-color:#EF4444;" onclick="openPlayModal('${cObj.id}')" title="Tocar para ver en grande">${buildCardVisualHtml(cObj, true)}</div>`;
       } else {
@@ -2547,7 +2669,7 @@
       document.getElementById('duelModal').style.display = 'flex';
       const selectDuel = document.getElementById('duelCard'); selectDuel.innerHTML = '';
       st.cards.forEach(cId => {
-        let cObj = extremeCardsDB.find(c => c.id === cId);
+        let cObj = findCardById(cId);
         if (cObj) selectDuel.innerHTML += `<option value="${cId}">${cObj.icon} ${cObj.name} (${cObj.level})</option>`;
       });
       updateDuelVisualPreview();
@@ -2559,7 +2681,8 @@
       if (!cardToRisk) return;
       const st = students[activeStudent];
       st.cards = st.cards.filter(c => c !== cardToRisk);
-      let available = extremeCardsDB.filter(c => !(st.cards || []).includes(c.id) && c.id !== cardToRisk);
+      const duelDeck = getDeckForCardId(cardToRisk);
+      let available = duelDeck.filter(c => !(st.cards || []).includes(c.id) && c.id !== cardToRisk);
       if (available.length > 0) {
         let rnd = available[Math.floor(Math.random() * available.length)];
         st.cards.push(rnd.id);
@@ -2675,7 +2798,8 @@
     function determineRuletaOutcome() {
        let rand = Math.random(); let msg = ""; let icon = ""; const st = students[activeStudent];
        if (rand < 0.30) {
-          let available = extremeCardsDB.filter(c => !(st.cards || []).includes(c.id));
+          const ruletaDeck = getActiveStageDeck().length > 0 ? getActiveStageDeck() : getAllCardsDB();
+          let available = ruletaDeck.filter(c => !(st.cards || []).includes(c.id));
           if (available.length > 0) { let carta = available[Math.floor(Math.random() * available.length)]; st.cards.push(carta.id); icon = "🃏"; msg = `¡GANASTE UNA CARTA!\n${carta.icon} ${carta.name}`; } 
           else { st.bonusStars = (st.bonusStars || 0) + 15; icon = "🌟"; msg = `¡JACKPOT!\nGanaste 15 Estrellas (Ya tenés todas las cartas)`; }
        } else if (rand < 0.50) { st.bonusStars = (st.bonusStars || 0) + 15; icon = "🌟"; msg = "¡JACKPOT!\nGanaste 15 Estrellas (Recuperás tus 10 y ganás 5 extra)";
