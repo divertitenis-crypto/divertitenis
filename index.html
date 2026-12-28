@@ -451,8 +451,25 @@
     }
     .boletin-objectives-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .boletin-objectives-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .boletin-shield-btn {
+        width: 72px;
+        height: 72px;
+      }
+      .boletin-status-ring {
+        width: 34px;
+        height: 34px;
+        margin-left: -12px;
+        margin-top: 38px;
+        border-width: 3px;
+      }
     }
     .boletin-obj-tile {
       background: #F8FAFC;
@@ -2117,15 +2134,12 @@ _"Jugar es lo más serio que hay"_`;
       });
 
       posterHtml += `
-        <div class="boletin-footer-brand">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <img src="${encodeURI(STICKER_IMGS[3])}" alt="Divertitenis" style="width:40px; height:40px; object-fit:contain; background:#FFFFFF; border-radius:50%; padding:3px;" onerror="this.style.display='none';">
-            <div>
-              <div style="font-size:13px; font-weight:1000;">DIVERTITENIS · Jugar es lo más serio que hay</div>
-              <div style="font-size:10.5px; font-weight:700; opacity:0.92;">Tocá cualquier escudo para ir a sus ejercicios en cancha y actualizar el redondel de avance.</div>
-            </div>
+        <div class="boletin-footer-brand" style="background:#FFFFFF; color:#0F172A; border:2.5px solid #0284C7;">
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <img src="logo.png" alt="Divertitenis · Jugar es lo más serio que hay" style="max-width:210px; height:auto; object-fit:contain; display:block;" onerror="this.style.display='none';">
+            <div style="font-size:10.5px; font-weight:700; color:#475569;">Tocá cualquier escudo para ir a sus ejercicios en cancha y actualizar el redondel de avance.</div>
           </div>
-          <div style="font-size:12px; font-weight:1000; background:rgba(15,23,42,0.28); padding:6px 12px; border-radius:999px;">
+          <div style="font-size:12px; font-weight:1000; background:#0F172A; color:#FDE047; padding:6px 12px; border-radius:999px;">
             ${unlockedCount}/23 🏅
           </div>
         </div>
