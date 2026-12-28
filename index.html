@@ -368,90 +368,164 @@
     }
 
 
-    /* === ÁLBUM DE FIGURITAS (BOLETÍN DE HABILIDADES PRETENÍSTICAS) === */
-    .album-progress-card {
-      background: linear-gradient(135deg, #0F172A, #1E293B);
-      color: #FFFFFF;
-      border-radius: 20px;
+    /* === ÁLBUM DE FIGURITAS (BOLETÍN DE HABILIDADES PRETENÍSTICAS — VISTA PÓSTER UNIFICADA) === */
+    .boletin-poster {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F0F9FF 100%);
+      border: 4px solid #0284C7;
+      border-radius: 24px;
       padding: 16px;
-      border: 3px solid #F59E0B;
-      border-bottom: 6px solid #B45309;
-      margin-bottom: 14px;
-      text-align: center;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.14);
     }
-    .album-reward-banner {
-      background: linear-gradient(135deg, #10B981, #059669);
-      border: 3px solid #FDE047;
-      border-bottom: 6px solid #CA8A04;
-      border-radius: 18px;
-      padding: 14px;
-      margin-bottom: 14px;
-      color: #FFFFFF;
-      text-align: center;
-      animation: levelGoldenGlow 2s infinite ease-in-out;
-    }
-    .album-section-title {
-      font-size: 14px;
-      font-weight: 1000;
-      text-transform: uppercase;
-      padding: 8px 14px;
-      border-radius: 12px;
-      margin: 14px 0 10px;
+    .boletin-header-bar {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-    }
-    .album-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
       gap: 12px;
-    }
-    .album-card {
-      background: #FFFFFF;
-      border: 3px solid #E2E8F0;
-      border-bottom: 5px solid #CBD5E1;
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 14px 16px;
       border-radius: 18px;
-      padding: 10px;
+      margin-bottom: 14px;
+      border-bottom: 5px solid #F59E0B;
+    }
+    .boletin-legend-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      background: #FFFFFF;
+      border: 2px solid #BAE6FD;
+      border-radius: 16px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+    .boletin-legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 900;
+      color: #0F172A;
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .boletin-legend-ring {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2.5px solid;
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+    .boletin-legend-ring img {
+      width: 90%;
+      height: 90%;
+      object-fit: contain;
+    }
+    .boletin-block-card {
+      background: #FFFFFF;
+      border: 2.5px solid #CBD5E1;
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .boletin-block-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      font-weight: 1000;
+      text-transform: uppercase;
+      font-size: 13.5px;
+    }
+    .boletin-objectives-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 14px;
+    }
+    .boletin-obj-tile {
+      background: #F8FAFC;
+      border: 2.5px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 10px 10px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
       gap: 6px;
       position: relative;
-      transition: transform 0.15s ease;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .album-card.unlocked {
+    .boletin-obj-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.1);
+    }
+    .boletin-obj-tile.state-3 {
       background: #F0FDF4;
       border-color: #10B981;
-      border-bottom-color: #059669;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.22);
     }
-    .album-badge-wrap {
+    .boletin-obj-tile.state-2 {
+      background: #FFFBEB;
+      border-color: #F59E0B;
+    }
+    .boletin-obj-tile.state-1 {
+      background: #FEF2F2;
+      border-color: #EF4444;
+    }
+    .boletin-shield-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      position: relative;
+    }
+    .boletin-shield-btn {
       width: 118px;
       height: 118px;
       border-radius: 50%;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
+      flex-shrink: 0;
     }
-    .album-badge-wrap img {
+    .boletin-shield-btn img {
       width: 100%;
       height: 100%;
       object-fit: contain;
       display: block;
-      transition: filter 0.25s ease, opacity 0.25s ease;
+      transition: filter 0.25s ease, opacity 0.25s ease, transform 0.2s ease;
     }
-    .album-card.locked .album-badge-wrap img {
-      filter: grayscale(100%);
-      opacity: 0.42;
+    .boletin-obj-tile.state-0 .boletin-shield-btn img {
+      filter: grayscale(85%) contrast(0.9);
+      opacity: 0.65;
     }
-    .album-badge-fallback {
+    .boletin-obj-tile.state-3 .boletin-shield-btn img {
+      filter: drop-shadow(0 4px 10px rgba(16, 185, 129, 0.35));
+      transform: scale(1.03);
+    }
+    .boletin-shield-fallback {
       width: 106px;
       height: 106px;
       border-radius: 50%;
-      border: 4px solid #1E293B;
+      border: 4px solid #0F172A;
       display: none;
       flex-direction: column;
       align-items: center;
@@ -459,45 +533,75 @@
       color: #FFFFFF;
       font-weight: 1000;
       padding: 6px;
-      text-align: center;
       box-shadow: inset 0 0 0 3px #FACC15;
     }
-    .album-sticker-slot {
-      position: absolute;
-      bottom: -4px;
-      right: -4px;
-      width: 44px;
-      height: 44px;
+    .boletin-status-ring {
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       background: #FFFFFF;
-      border: 2.5px dashed #94A3B8;
+      border: 4px solid #CBD5E1;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
       overflow: hidden;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-left: -18px;
+      margin-top: 58px;
+      z-index: 2;
+      transition: transform 0.15s ease;
     }
-    .album-sticker-slot.has-sticker {
-      border-style: solid;
-      border-color: #1E293B;
-    }
-    .album-sticker-slot img {
+    .boletin-status-ring:hover { transform: scale(1.08); }
+    .boletin-status-ring.ring-0 { border-color: #94A3B8; background: #F1F5F9; }
+    .boletin-status-ring.ring-1 { border-color: #EF4444; background: #FEF2F2; box-shadow: 0 0 10px rgba(239, 68, 68, 0.35); }
+    .boletin-status-ring.ring-2 { border-color: #F59E0B; background: #FFFBEB; box-shadow: 0 0 10px rgba(245, 158, 11, 0.35); }
+    .boletin-status-ring.ring-3 { border-color: #10B981; background: #ECFDF5; box-shadow: 0 0 12px rgba(16, 185, 129, 0.45); }
+    .boletin-status-ring img {
       width: 88%;
       height: 88%;
       object-fit: contain;
-      filter: none !important;
-      opacity: 1 !important;
+      display: block;
     }
-    .album-card-title {
+    .boletin-obj-num {
+      font-size: 11px;
+      font-weight: 1000;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .boletin-obj-title {
       font-size: 11.5px;
       font-weight: 900;
       color: #0F172A;
       line-height: 1.25;
+      min-height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .album-card-sub {
+    .boletin-progress-pill {
       font-size: 10px;
-      font-weight: 800;
-      color: #64748B;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      color: #334155;
+    }
+    .boletin-obj-tile.state-3 .boletin-progress-pill { background: #10B981; color: #FFFFFF; }
+    .boletin-obj-tile.state-2 .boletin-progress-pill { background: #F59E0B; color: #FFFFFF; }
+    .boletin-obj-tile.state-1 .boletin-progress-pill { background: #EF4444; color: #FFFFFF; }
+    .boletin-footer-brand {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #0284C7;
+      color: #FFFFFF;
+      padding: 12px 16px;
+      border-radius: 16px;
+      margin-top: 8px;
     }
     .btn-album-notify {
       background: #128C7E;
@@ -1628,7 +1732,7 @@
           { id: "rr10_4_2", kid: "Frontón 2 Manos (Lado Izquierdo)", meta: "Rojo • Recib. 10.4.2", tech: "Sobre el lado izquierdo.", pedagogy: "Base del revés a dos manos en peloteo." }
         ],
         recib_obj11: [
-          { id: "rr11_1", kid: "Francotirador: Dirigir el Golpe", meta: "Rojo • Recib. 11.1", tech: "Golpear la pelota lanzada por mi compañero y trato de dirigirla.", pedagogy: "Intencionalidad direccional tras recepción." },
+          { id: "rr11_1", kid: "Francotirador: Dirigir el Golpe", meta: "Rojo • Recib. 11.1", tech: "Golpear la pelota lanzada por mi compañero hacia la pared al rebotar trato de dirigirla a un blanco o área.", pedagogy: "Intencionalidad direccional tras recepción." },
           { id: "rr11_1_1", kid: "Túnel Vertical en la Pared", meta: "Rojo • Recib. 11.1.1", tech: "Entre dos líneas verticales sobre la pared.", pedagogy: "Control de dirección lateral." },
           { id: "rr11_1_1_2", kid: "Túnel Vertical desde la Derecha", meta: "Rojo • Recib. 11.1.1.2", tech: "Sobre la derecha de mi cuerpo y hacia las dos líneas verticales.", pedagogy: "Precisión de drive hacia zona acotada." },
           { id: "rr11_1_1_3", kid: "Túnel Vertical desde la Izquierda", meta: "Rojo • Recib. 11.1.1.3", tech: "Sobre la izquierda de mi cuerpo y hacia las dos líneas verticales.", pedagogy: "Precisión de revés hacia zona acotada." },
@@ -1791,33 +1895,33 @@
 
     const albumBoletinDB = [
       // MANIPULACIÓN DE ELEMENTOS (7)
-      { id: "alb_m1", block: "manip", blockName: "Manipulación de Elementos", color: "#E11D48", num: "Objetivo 1", title: "Lanzo la pelota con la mano", img: "insignia_manip_1.png", refs: [{ stage: "blanca", cat: "manip1" }] },
-      { id: "alb_m2", block: "manip", blockName: "Manipulación de Elementos", color: "#E11D48", num: "Objetivo 2", title: "Explorar y sostener la raqueta", img: "insignia_manip_2.png", refs: [{ stage: "blanca", cat: "manip2" }] },
-      { id: "alb_m3", block: "manip", blockName: "Manipulación de Elementos", color: "#E11D48", num: "Objetivo 3", title: "Mantener la pelota sobre la raqueta", img: "insignia_manip_3.png", refs: [{ stage: "blanca", cat: "manip3" }] },
-      { id: "alb_m4", block: "manip", blockName: "Manipulación de Elementos", color: "#E11D48", num: "Objetivo 4", title: "Rebotar la pelota sobre la raqueta", img: "insignia_manip_4.png", refs: [{ stage: "blanca", cat: "manip4" }, { stage: "celeste", cat: "manip_obj4" }] },
-      { id: "alb_m5", block: "manip", blockName: "Manipulación de Elementos", color: "#E11D48", num: "Objetivo 5", title: "Rebotar la pelota sobre el piso", img: "insignia_manip_5.png", refs: [{ stage: "celeste", cat: "manip_obj5" }] },
-      { id: "alb_m6", block: "manip", blockName: "Manipulación de Elementos", color: "#E11D48", num: "Objetivo 6", title: "Dejar caer y atrapar tras un pique", img: "insignia_manip_6.png", refs: [{ stage: "celeste", cat: "manip_obj6" }] },
-      { id: "alb_m7", block: "manip", blockName: "Manipulación de Elementos", color: "#E11D48", num: "Objetivo 7", title: "Hacer rebotar la pelota sobre el suelo", img: "insignia_manip_7.png", refs: [{ stage: "celeste", cat: "manip_obj7" }] },
+      { id: "alb_m1", block: "manip", blockName: "Manipulación de Elementos", color: "#E11D48", num: "Objetivo 1", title: "Lanzo la pelota con la mano", img: "insignia objetivo 1 de MANIPULACION.png", refs: [{ stage: "blanca", cat: "manip1" }] },
+      { id: "alb_m2", block: "manip", blockName: "Manipulación de Elementos", color: "#E11D48", num: "Objetivo 2", title: "Explorar y sostener la raqueta", img: "insignia objetivo 2 de MANIPULACION.png", refs: [{ stage: "blanca", cat: "manip2" }] },
+      { id: "alb_m3", block: "manip", blockName: "Manipulación de Elementos", color: "#E11D48", num: "Objetivo 3", title: "Mantener la pelota sobre la raqueta", img: "insignia objetivo 3 de MANIPULACION).png", refs: [{ stage: "blanca", cat: "manip3" }] },
+      { id: "alb_m4", block: "manip", blockName: "Manipulación de Elementos", color: "#E11D48", num: "Objetivo 4", title: "Rebotar la pelota sobre la raqueta", img: "insignia objetivo 4 de MANIPULACION.png", refs: [{ stage: "blanca", cat: "manip4" }, { stage: "celeste", cat: "manip_obj4" }] },
+      { id: "alb_m5", block: "manip", blockName: "Manipulación de Elementos", color: "#E11D48", num: "Objetivo 5", title: "Rebotar la pelota sobre el piso", img: "insignia objetivo 5 de MANIPULACION.png", refs: [{ stage: "celeste", cat: "manip_obj5" }] },
+      { id: "alb_m6", block: "manip", blockName: "Manipulación de Elementos", color: "#E11D48", num: "Objetivo 6", title: "Dejar caer y atrapar tras un pique", img: "insignia objetivo 6 de MANIPULACION.png", refs: [{ stage: "celeste", cat: "manip_obj6" }] },
+      { id: "alb_m7", block: "manip", blockName: "Manipulación de Elementos", color: "#E11D48", num: "Objetivo 7", title: "Hacer rebotar la pelota sobre el suelo", img: "insignia objetivo 7 de MANIPULACION.png", refs: [{ stage: "celeste", cat: "manip_obj7" }] },
 
       // HABILIDAD DE PROYECCIÓN (5)
-      { id: "alb_p1", block: "proy", blockName: "Habilidad de Proyección", color: "#059669", num: "Objetivo 1", title: "Hacer girar la pelota sobre el piso", img: "insignia_proy_1.png", refs: [{ stage: "blanca", cat: "proy1" }] },
-      { id: "alb_p2", block: "proy", blockName: "Habilidad de Proyección", color: "#059669", num: "Objetivo 2", title: "Golpear la pelota hacia arriba", img: "insignia_proy_2.png", refs: [{ stage: "blanca", cat: "proy2" }] },
-      { id: "alb_p3", block: "proy", blockName: "Habilidad de Proyección", color: "#059669", num: "Objetivo 3", title: "Golpear en una dirección específica", img: "insignia_proy_3.png", refs: [{ stage: "celeste", cat: "proy_obj3" }] },
-      { id: "alb_p4", block: "proy", blockName: "Habilidad de Proyección", color: "#059669", num: "Objetivo 4", title: "Golpear a una distancia específica", img: "insignia_proy_4.png", refs: [{ stage: "celeste", cat: "proy_obj4" }] },
-      { id: "alb_p5", block: "proy", blockName: "Habilidad de Proyección", color: "#059669", num: "Objetivo 5", title: "Golpear contra la pared en un lugar preciso", img: "insignia_proy_5.png", refs: [{ stage: "celeste", cat: "proy_obj5" }] },
+      { id: "alb_p1", block: "proy", blockName: "Habilidad de Proyección", color: "#059669", num: "Objetivo 1", title: "Hacer girar la pelota sobre el piso", img: "insignia objetivo 1 de PROYECCION.png", refs: [{ stage: "blanca", cat: "proy1" }] },
+      { id: "alb_p2", block: "proy", blockName: "Habilidad de Proyección", color: "#059669", num: "Objetivo 2", title: "Golpear la pelota hacia arriba", img: "insignia objetivo 2 de PROYECCION.png", refs: [{ stage: "blanca", cat: "proy2" }] },
+      { id: "alb_p3", block: "proy", blockName: "Habilidad de Proyección", color: "#059669", num: "Objetivo 3", title: "Golpear en una dirección específica", img: "insignia objetivo 3 de PROYECCION.png", refs: [{ stage: "celeste", cat: "proy_obj3" }] },
+      { id: "alb_p4", block: "proy", blockName: "Habilidad de Proyección", color: "#059669", num: "Objetivo 4", title: "Golpear a una distancia específica", img: "insignia objetivo 4 de PROYECCION.png", refs: [{ stage: "celeste", cat: "proy_obj4" }] },
+      { id: "alb_p5", block: "proy", blockName: "Habilidad de Proyección", color: "#059669", num: "Objetivo 5", title: "Golpear contra la pared en un lugar preciso", img: "insignia objetivo 5 de PROYECCION.png", refs: [{ stage: "celeste", cat: "proy_obj5" }] },
 
       // HABILIDAD DE RECEPCIÓN (11)
-      { id: "alb_r1", block: "recib", blockName: "Habilidad de Recepción", color: "#EA580C", num: "Objetivo 1", title: "Rodar la pelota hacia el compañero", img: "insignia_recib_1.png", refs: [{ stage: "blanca", cat: "recib1" }] },
-      { id: "alb_r2", block: "recib", blockName: "Habilidad de Recepción", color: "#EA580C", num: "Objetivo 2", title: "Pasar la pelota de una raqueta a otra", img: "insignia_recib_2.png", refs: [{ stage: "blanca", cat: "recib2" }] },
-      { id: "alb_r3", block: "recib", blockName: "Habilidad de Recepción", color: "#EA580C", num: "Objetivo 3", title: "Dejar caer y atrapar tras un pique", img: "insignia_recib_3.png", refs: [{ stage: "celeste", cat: "recib_obj3" }] },
-      { id: "alb_r4", block: "recib", blockName: "Habilidad de Recepción", color: "#EA580C", num: "Objetivo 4", title: "Pasar la pelota dejándola picar una vez", img: "insignia_recib_4.png", refs: [{ stage: "celeste", cat: "recib_obj4" }] },
-      { id: "alb_r5", block: "recib", blockName: "Habilidad de Recepción", color: "#EA580C", num: "Objetivo 5", title: "Golpear por turnos hacia arriba", img: "insignia_recib_5.png", refs: [{ stage: "celeste", cat: "recib_obj5" }] },
-      { id: "alb_r6", block: "recib", blockName: "Habilidad de Recepción", color: "#EA580C", num: "Objetivo 6", title: "Rebotar la pelota entre compañeros", img: "insignia_recib_6.png", refs: [{ stage: "celeste", cat: "recib_obj6" }] },
-      { id: "alb_r7", block: "recib", blockName: "Habilidad de Recepción", color: "#EA580C", num: "Objetivo 7", title: "Lanzo la pelota y la toco con la raqueta", img: "insignia_recib_7.png", refs: [{ stage: "celeste", cat: "recib_obj7" }] },
-      { id: "alb_r8", block: "recib", blockName: "Habilidad de Recepción", color: "#EA580C", num: "Objetivo 8", title: "Bloquear la pelota con la raqueta", img: "insignia_recib_8.png", refs: [{ stage: "roja", cat: "recib_obj8" }] },
-      { id: "alb_r9", block: "recib", blockName: "Habilidad de Recepción", color: "#EA580C", num: "Objetivo 9", title: "Bloquear pelotas de varias direcciones", img: "insignia_recib_9.png", refs: [{ stage: "roja", cat: "recib_obj9" }] },
-      { id: "alb_r10", block: "recib", blockName: "Habilidad de Recepción", color: "#EA580C", num: "Objetivo 10", title: "Rebotar la pelota contra la pared", img: "insignia_recib_10.png", refs: [{ stage: "roja", cat: "recib_obj10" }] },
-      { id: "alb_r11", block: "recib", blockName: "Habilidad de Recepción", color: "#EA580C", num: "Objetivo 11", title: "Golpear la pelota dentro de un blanco", img: "insignia_recib_11.png", refs: [{ stage: "roja", cat: "recib_obj11" }] }
+      { id: "alb_r1", block: "recib", blockName: "Habilidad de Recepción", color: "#EA580C", num: "Objetivo 1", title: "Rodar la pelota hacia el compañero", img: "insignia objetivo 1 de RECEPCION.png", refs: [{ stage: "blanca", cat: "recib1" }] },
+      { id: "alb_r2", block: "recib", blockName: "Habilidad de Recepción", color: "#EA580C", num: "Objetivo 2", title: "Pasar la pelota de una raqueta a otra", img: "insignia objetivo 2 de RECEPCION.png", refs: [{ stage: "blanca", cat: "recib2" }] },
+      { id: "alb_r3", block: "recib", blockName: "Habilidad de Recepción", color: "#EA580C", num: "Objetivo 3", title: "Dejar caer y atrapar tras un pique", img: "insignia objetivo 3 de RECEPCION.png", refs: [{ stage: "celeste", cat: "recib_obj3" }] },
+      { id: "alb_r4", block: "recib", blockName: "Habilidad de Recepción", color: "#EA580C", num: "Objetivo 4", title: "Pasar la pelota dejándola picar una vez", img: "insignia objetivo 4 de RECEPCION.png", refs: [{ stage: "celeste", cat: "recib_obj4" }] },
+      { id: "alb_r5", block: "recib", blockName: "Habilidad de Recepción", color: "#EA580C", num: "Objetivo 5", title: "Golpear por turnos hacia arriba", img: "insignia objetivo 5 de RECEPCION.png", refs: [{ stage: "celeste", cat: "recib_obj5" }] },
+      { id: "alb_r6", block: "recib", blockName: "Habilidad de Recepción", color: "#EA580C", num: "Objetivo 6", title: "Rebotar la pelota entre compañeros", img: "insignia objetivo 6 de RECEPCION.png", refs: [{ stage: "celeste", cat: "recib_obj6" }] },
+      { id: "alb_r7", block: "recib", blockName: "Habilidad de Recepción", color: "#EA580C", num: "Objetivo 7", title: "Lanzo la pelota y la toco con la raqueta", img: "insignia objetivo 7 de RECEPCION.png", refs: [{ stage: "celeste", cat: "recib_obj7" }] },
+      { id: "alb_r8", block: "recib", blockName: "Habilidad de Recepción", color: "#EA580C", num: "Objetivo 8", title: "Bloquear la pelota con la raqueta", img: "insignia objetivo 8 de RECEPCION.png.png", refs: [{ stage: "roja", cat: "recib_obj8" }] },
+      { id: "alb_r9", block: "recib", blockName: "Habilidad de Recepción", color: "#EA580C", num: "Objetivo 9", title: "Bloquear pelotas de varias direcciones", img: "insignia objetivo 9 de RECEPCION.png", refs: [{ stage: "roja", cat: "recib_obj9" }] },
+      { id: "alb_r10", block: "recib", blockName: "Habilidad de Recepción", color: "#EA580C", num: "Objetivo 10", title: "Rebotar la pelota contra la pared", img: "insignia objetivo 10 de RECEPCION.png", refs: [{ stage: "roja", cat: "recib_obj10" }] },
+      { id: "alb_r11", block: "recib", blockName: "Habilidad de Recepción", color: "#EA580C", num: "Objetivo 11", title: "Golpear la pelota dentro de un blanco", img: "insignia objetivo 11 de RECEPCION.png", refs: [{ stage: "roja", cat: "recib_obj11" }] }
     ];
 
     function getAlbumObjectiveStatus(st, obj) {
@@ -1884,8 +1988,11 @@ _"Jugar es lo más serio que hay"_`;
       ensureStudentData(st);
 
       let unlockedCount = 0;
+      let inProgressCount = 0;
       albumBoletinDB.forEach(obj => {
-        if (getAlbumObjectiveStatus(st, obj).stickerState === 3) unlockedCount++;
+        const s = getAlbumObjectiveStatus(st, obj).stickerState;
+        if (s === 3) unlockedCount++;
+        else if (s > 0) inProgressCount++;
       });
 
       const pct = Math.round((unlockedCount / albumBoletinDB.length) * 100);
@@ -1904,74 +2011,127 @@ _"Jugar es lo más serio que hay"_`;
       }
 
       document.getElementById('albumProgressWrap').innerHTML = `
-        <div class="album-progress-card">
-          <div style="font-size:13px; font-weight:900; color:#FDE047; margin-bottom:6px;">
-            ${st.avatar} Álbum de ${st.name} · ${unlockedCount} / ${albumBoletinDB.length} Insignias Verdes (${pct}%)
+        <div class="boletin-header-bar">
+          <div>
+            <div style="font-size:11px; font-weight:900; color:#FDE047; text-transform:uppercase; letter-spacing:0.6px;">
+              📋 Mapa Anual de Habilidades para Familias y Jugadores
+            </div>
+            <div style="font-size:16px; font-weight:1000; margin-top:2px;">
+              ${st.avatar} ${st.name} · ${unlockedCount} / ${albumBoletinDB.length} Escudos Completos (${pct}%)
+            </div>
+            <div style="font-size:11px; font-weight:700; color:#CBD5E1; margin-top:2px;">
+              En proceso: <strong>${inProgressCount}</strong> · Meta final: <strong>Remera Oficial Divertitenis 👕</strong>
+            </div>
           </div>
-          <div class="progress-track" style="height:20px; background:#334155; border-color:#475569;">
-            <div class="progress-fill fill-oro" style="width:${pct}%;">${pct}%</div>
+          <div style="min-width:170px; flex:1; max-width:260px;">
+            <div class="progress-track" style="height:18px; background:#334155; border-color:#475569;">
+              <div class="progress-fill fill-oro" style="width:${pct}%;">${pct}%</div>
+            </div>
           </div>
-          <div style="font-size:11px; font-weight:700; color:#CBD5E1; margin-top:6px;">
-            Faltan <strong>${albumBoletinDB.length - unlockedCount}</strong> insignias para desbloquear la <strong>Remera Oficial de Divertitenis 👕</strong>
+        </div>
+        <div class="boletin-legend-strip">
+          <div class="boletin-legend-pill">
+            <span class="boletin-legend-ring" style="border-color:#EF4444;">
+              <img src="${encodeURI(STICKER_IMGS[1])}" alt="Te falta">
+            </span>
+            <span>Te falta, esforzate</span>
+          </div>
+          <div class="boletin-legend-pill">
+            <span class="boletin-legend-ring" style="border-color:#F59E0B;">
+              <img src="${encodeURI(STICKER_IMGS[2])}" alt="Casi la tenés">
+            </span>
+            <span>Casi la tenés</span>
+          </div>
+          <div class="boletin-legend-pill">
+            <span class="boletin-legend-ring" style="border-color:#10B981;">
+              <img src="${encodeURI(STICKER_IMGS[3])}" alt="Bien la conseguiste">
+            </span>
+            <span>Bien, la conseguiste</span>
           </div>
         </div>
       `;
 
       const blocks = [
-        { key: "manip", title: "🧲 Manipulación de Elementos (7 Insignias)", bg: "#FFF1F2", border: "#FDA4AF", color: "#BE123C" },
-        { key: "proy", title: "🎯 Habilidad de Proyección (5 Insignias)", bg: "#ECFDF5", border: "#6EE7B7", color: "#047857" },
-        { key: "recib", title: "🛑 Habilidad de Recepción (11 Insignias)", bg: "#FFF7ED", border: "#FDBA74", color: "#C2410C" }
+        { key: "manip", title: "Manipulación de elementos", sub: "7 objetivos", bg: "#FFE4E6", border: "#FB7185", color: "#9F1239" },
+        { key: "proy", title: "Habilidad de Proyección", sub: "5 objetivos", bg: "#D1FAE5", border: "#34D399", color: "#065F46" },
+        { key: "recib", title: "Habilidad de Recepción", sub: "11 objetivos", bg: "#FFEDD5", border: "#FB923C", color: "#9A3412" }
       ];
 
-      const sectionsWrap = document.getElementById('albumSectionsWrap');
-      sectionsWrap.innerHTML = '';
+      let posterHtml = '<div class="boletin-poster">';
 
       blocks.forEach(bl => {
         const list = albumBoletinDB.filter(b => b.block === bl.key);
         const doneInBlock = list.filter(b => getAlbumObjectiveStatus(st, b).stickerState === 3).length;
-        const secHead = document.createElement('div');
-        secHead.className = 'album-section-title';
-        secHead.style.background = bl.bg;
-        secHead.style.border = `2px solid ${bl.border}`;
-        secHead.style.color = bl.color;
-        secHead.innerHTML = `<span>${bl.title}</span><span>${doneInBlock}/${list.length} 🟢</span>`;
-        sectionsWrap.appendChild(secHead);
 
-        const grid = document.createElement('div');
-        grid.className = 'album-grid';
+        posterHtml += `
+          <div class="boletin-block-card" style="border-color:${bl.border};">
+            <div class="boletin-block-head" style="background:${bl.bg}; color:${bl.color}; border:1.5px solid ${bl.border};">
+              <span>${bl.title} <span style="font-size:11px; opacity:0.85;">(${bl.sub})</span></span>
+              <span>${doneInBlock} / ${list.length} 🟢</span>
+            </div>
+            <div class="boletin-objectives-grid">
+        `;
 
         list.forEach(obj => {
           const stat = getAlbumObjectiveStatus(st, obj);
           const isUnlocked = stat.stickerState === 3;
           const firstRef = obj.refs[0];
+          const ringLabel = stat.stickerState === 3
+            ? 'Bien, la conseguiste'
+            : stat.stickerState === 2
+              ? 'Casi la tenés'
+              : stat.stickerState === 1
+                ? 'Te falta, esforzate'
+                : 'Sin iniciar';
 
-          const stickerEmoji = stat.stickerState === 3 ? '🟢' : stat.stickerState === 2 ? '🟡' : stat.stickerState === 1 ? '🔴' : '➕';
-          const stickerHtml = stat.stickerState > 0
-            ? `<img src="${encodeURI(STICKER_IMGS[stat.stickerState])}" alt="Estado" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span style="display:none; font-size:20px;">${stickerEmoji}</span>`
-            : `<span style="font-size:15px; color:#94A3B8; font-weight:900;">○</span>`;
+          const ringInner = stat.stickerState > 0
+            ? `<img src="${encodeURI(STICKER_IMGS[stat.stickerState])}" alt="${ringLabel}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span style="display:none; font-size:18px;">${stat.stickerState === 3 ? '🟢' : stat.stickerState === 2 ? '🟡' : '🔴'}</span>`
+            : `<span style="font-size:14px; font-weight:1000; color:#64748B;">○</span>`;
 
-          const card = document.createElement('div');
-          card.className = 'album-card ' + (isUnlocked ? 'unlocked' : 'locked');
-          card.innerHTML = `
-            <div class="album-badge-wrap" onclick="goToObjectiveFromAlbum('${firstRef.stage}', '${firstRef.cat}')" title="Tocar para ir a las sub-actividades">
-              <img src="${encodeURI(obj.img)}" alt="${obj.num}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-              <div class="album-badge-fallback" style="background:${obj.color};">
-                <div style="font-size:11px; color:#FDE047;">${obj.num.toUpperCase()}</div>
-                <div style="font-size:9px; line-height:1.15; margin-top:2px;">${obj.title}</div>
-                <div style="font-size:8px; opacity:0.85; margin-top:3px;">${obj.img}</div>
+          posterHtml += `
+            <div class="boletin-obj-tile state-${stat.stickerState}">
+              <div class="boletin-obj-num" style="color:${obj.color};">${obj.num}</div>
+              <div class="boletin-shield-row">
+                <button class="boletin-shield-btn" onclick="goToObjectiveFromAlbum('${firstRef.stage}', '${firstRef.cat}')" title="Ver actividades de ${obj.num}">
+                  <img src="${encodeURI(obj.img)}" alt="${obj.num}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                  <div class="boletin-shield-fallback" style="background:${obj.color};">
+                    <div style="font-size:10px; color:#FDE047;">${obj.num.toUpperCase()}</div>
+                    <div style="font-size:8.5px; line-height:1.15; margin-top:2px;">${obj.title}</div>
+                  </div>
+                </button>
+                <div class="boletin-status-ring ring-${stat.stickerState}" onclick="goToObjectiveFromAlbum('${firstRef.stage}', '${firstRef.cat}')" title="${ringLabel} (${stat.green}/${stat.total})">
+                  ${ringInner}
+                </div>
               </div>
-              <div class="album-sticker-slot ${stat.stickerState > 0 ? 'has-sticker' : ''}">
-                ${stickerHtml}
-              </div>
+              <div class="boletin-obj-title">${obj.title}</div>
+              <div class="boletin-progress-pill">${ringLabel} · ${stat.green}/${stat.total}</div>
+              ${isUnlocked && !isFamilyMode ? `<button class="btn-album-notify" onclick="notifyFamilyBadge('${obj.id}')">📲 Avisar Insignia</button>` : ''}
             </div>
-            <div class="album-card-title">${obj.num} · ${obj.title}</div>
-            <div class="album-card-sub">${stat.green}/${stat.total} 🌟 en verde</div>
-            ${isUnlocked && !isFamilyMode ? `<button class="btn-album-notify" onclick="notifyFamilyBadge('${obj.id}')">📲 Avisar Insignia</button>` : ''}
           `;
-          grid.appendChild(card);
         });
-        sectionsWrap.appendChild(grid);
+
+        posterHtml += `
+            </div>
+          </div>
+        `;
       });
+
+      posterHtml += `
+        <div class="boletin-footer-brand">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <img src="${encodeURI(STICKER_IMGS[3])}" alt="Divertitenis" style="width:40px; height:40px; object-fit:contain; background:#FFFFFF; border-radius:50%; padding:3px;" onerror="this.style.display='none';">
+            <div>
+              <div style="font-size:13px; font-weight:1000;">DIVERTITENIS · Jugar es lo más serio que hay</div>
+              <div style="font-size:10.5px; font-weight:700; opacity:0.92;">Tocá cualquier escudo para ir a sus ejercicios en cancha y actualizar el redondel de avance.</div>
+            </div>
+          </div>
+          <div style="font-size:12px; font-weight:1000; background:rgba(15,23,42,0.28); padding:6px 12px; border-radius:999px;">
+            ${unlockedCount}/23 🏅
+          </div>
+        </div>
+      </div>`;
+
+      document.getElementById('albumSectionsWrap').innerHTML = posterHtml;
     }
 
     function initStudentSelector() {
