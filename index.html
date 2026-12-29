@@ -451,65 +451,66 @@
     }
     .boletin-objectives-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
       gap: 10px;
-    }
-    .boletin-obj-tile {
-      min-width: 0;
-      overflow: hidden;
-    }
-    .boletin-shield-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      width: 100%;
-      min-width: 0;
     }
     @media (max-width: 520px) {
       .boletin-poster {
-        padding: 10px;
+        padding: 8px;
+        border-width: 3px;
       }
       .boletin-block-card {
-        padding: 10px;
+        padding: 8px;
+        border-radius: 16px;
       }
       .boletin-objectives-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 6px;
       }
       .boletin-obj-tile {
-        padding: 7px 4px 9px;
-        border-radius: 14px;
-        gap: 4px;
+        padding: 6px 3px 8px;
+        border-radius: 12px;
+        gap: 3px;
+      }
+      .boletin-shield-row {
+        gap: 0;
+        padding-right: 4px;
       }
       .boletin-shield-btn {
-        width: 58px;
-        height: 58px;
-        flex: 0 0 58px;
-      }
-      .boletin-shield-fallback {
         width: 56px;
         height: 56px;
+        min-width: 56px;
+        min-height: 56px;
+        flex: 0 0 56px;
+      }
+      .boletin-shield-fallback {
+        width: 54px;
+        height: 54px;
       }
       .boletin-status-ring {
         width: 24px;
         height: 24px;
+        min-width: 24px;
+        min-height: 24px;
+        max-width: 24px;
+        max-height: 24px;
         flex: 0 0 24px;
-        margin-left: -10px;
-        margin-top: 32px;
-        border-width: 2.5px;
+        margin-left: -11px;
+        margin-top: 30px;
+        border-width: 2px;
       }
       .boletin-obj-num {
-        font-size: 9px;
+        font-size: 8.5px;
       }
       .boletin-obj-title {
-        font-size: 9.5px;
-        line-height: 1.15;
+        font-size: 9px;
+        line-height: 1.12;
         min-height: 24px;
       }
       .boletin-progress-pill {
-        font-size: 8.5px;
-        padding: 2px 5px;
+        font-size: 8px;
+        padding: 2px 4px;
+        line-height: 1.1;
       }
     }
     .boletin-obj-tile {
@@ -596,6 +597,9 @@
     .boletin-status-ring {
       width: 48px;
       height: 48px;
+      min-width: 48px;
+      min-height: 48px;
+      aspect-ratio: 1 / 1;
       border-radius: 50%;
       background: #FFFFFF;
       border: 4px solid #CBD5E1;
@@ -617,9 +621,10 @@
     .boletin-status-ring.ring-2 { border-color: #F59E0B; background: #FFFBEB; box-shadow: 0 0 10px rgba(245, 158, 11, 0.35); }
     .boletin-status-ring.ring-3 { border-color: #10B981; background: #ECFDF5; box-shadow: 0 0 12px rgba(16, 185, 129, 0.45); }
     .boletin-status-ring img {
-      width: 88%;
-      height: 88%;
-      object-fit: contain;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
       display: block;
     }
     .boletin-obj-num {
@@ -2177,7 +2182,7 @@ _"Jugar es lo más serio que hay"_`;
       posterHtml += `
         <div class="boletin-footer-brand" style="background:#FFFFFF; color:#0F172A; border:2.5px solid #0284C7;">
           <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-            <img src="logo.png" alt="Divertitenis · Jugar es lo más serio que hay" style="max-width:190px; width:100%; height:auto; object-fit:contain; display:block;" onerror="this.style.display='none';">
+            <img src="logo.png" alt="Divertitenis · Jugar es lo más serio que hay" style="max-width:210px; height:auto; object-fit:contain; display:block;" onerror="this.style.display='none';">
             <div style="font-size:10.5px; font-weight:700; color:#475569;">Tocá cualquier escudo para ir a sus ejercicios en cancha y actualizar el redondel de avance.</div>
           </div>
           <div style="font-size:12px; font-weight:1000; background:#0F172A; color:#FDE047; padding:6px 12px; border-radius:999px;">
