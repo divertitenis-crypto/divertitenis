@@ -680,6 +680,43 @@
       cursor: pointer;
       width: 100%;
     }
+
+    /* === VISTA PREVIA ÁLBUM LLENO (LA ZANAHORIA / MOTIVACIÓN) === */
+    .btn-album-preview {
+      background: linear-gradient(135deg, #F59E0B, #EA580C);
+      color: #FFFFFF;
+      border: none;
+      border-bottom: 3px solid #C2410C;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(245, 158, 11, 0.35);
+      transition: transform 0.15s ease;
+    }
+    .btn-album-preview:active { transform: scale(0.96); }
+    .btn-album-preview.preview-on {
+      background: linear-gradient(135deg, #10B981, #059669);
+      border-bottom-color: #047857;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.45);
+    }
+    .album-preview-banner {
+      background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+      border: 2.5px solid #F59E0B;
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 900;
+      color: #92400E;
+    }
+
   </style>
 
 </head>
@@ -2095,6 +2132,13 @@ _"Jugar es lo más serio que hay"_`;
       renderActivities();
     };
 
+
+    let albumPreviewFull = false;
+    window.toggleAlbumPreviewFull = function() {
+      albumPreviewFull = !albumPreviewFull;
+      renderAlbum();
+    };
+
     function renderAlbum() {
       const st = students[activeStudent];
       if (!st) return;
@@ -2108,6 +2152,11 @@ _"Jugar es lo más serio que hay"_`;
         else if (s > 0) inProgressCount++;
       });
 
+      const realUnlockedCount = unlockedCount;
+      if (albumPreviewFull) {
+        unlockedCount = albumBoletinDB.length;
+        inProgressCount = 0;
+      }
       const pct = Math.round((unlockedCount / albumBoletinDB.length) * 100);
       const rewardWrap = document.getElementById('albumRewardWrap');
       if (unlockedCount === albumBoletinDB.length) {
@@ -2136,10 +2185,13 @@ _"Jugar es lo más serio que hay"_`;
               En proceso: <strong>${inProgressCount}</strong> · Meta final: <strong>Remera Oficial Divertitenis 👕</strong>
             </div>
           </div>
-          <div style="min-width:170px; flex:1; max-width:260px;">
-            <div class="progress-track" style="height:18px; background:#334155; border-color:#475569;">
+          <div style="min-width:170px; flex:1; max-width:280px; display:flex; flex-direction:column; gap:8px; align-items:flex-end;">
+            <div class="progress-track" style="height:18px; width:100%; background:#334155; border-color:#475569;">
               <div class="progress-fill fill-oro" style="width:${pct}%;">${pct}%</div>
             </div>
+            <button class="btn-album-preview ${albumPreviewFull ? 'preview-on' : ''}" onclick="toggleAlbumPreviewFull()">
+              ${albumPreviewFull ? '🔙 Volver a mi progreso (' + realUnlockedCount + '/23)' : '👀 Ver cómo queda lleno (23/23)'}
+            </button>
           </div>
         </div>
         <div class="boletin-legend-strip">
@@ -2170,11 +2222,11 @@ _"Jugar es lo más serio que hay"_`;
         { key: "recib", title: "Habilidad de Recepción", sub: "11 objetivos", bg: "#FFEDD5", border: "#FB923C", color: "#9A3412" }
       ];
 
-      let posterHtml = '<div class="boletin-poster">';
+      let posterHtml = '<div class="boletin-poster">' + (albumPreviewFull ? '<div class="album-preview-banner">✨ VISTA PREVIA: ¡Así brilla tu álbum cuando completás las 23 insignias verdes y te ganás la Remera Oficial! 👕🏆</div>' : '');
 
       blocks.forEach(bl => {
         const list = albumBoletinDB.filter(b => b.block === bl.key);
-        const doneInBlock = list.filter(b => getAlbumObjectiveStatus(st, b).stickerState === 3).length;
+        const doneInBlock = albumPreviewFull ? list.length : list.filter(b => getAlbumObjectiveStatus(st, b).stickerState === 3).length;
 
         posterHtml += `
           <div class="boletin-block-card" style="border-color:${bl.border};">
@@ -2186,7 +2238,8 @@ _"Jugar es lo más serio que hay"_`;
         `;
 
         list.forEach(obj => {
-          const stat = getAlbumObjectiveStatus(st, obj);
+          const rawStat = getAlbumObjectiveStatus(st, obj);
+          const stat = albumPreviewFull ? { ...rawStat, stickerState: 3, green: rawStat.total } : rawStat;
           const isUnlocked = stat.stickerState === 3;
           const firstRef = obj.refs[0];
           const ringLabel = stat.stickerState === 3
@@ -2197,11 +2250,9 @@ _"Jugar es lo más serio que hay"_`;
                 ? 'Te falta, esforzate'
                 : 'Sin iniciar';
 
-          const ringInner = stat.stickerState === 3
-            ? `<span style="font-size:14px; font-weight:1000; color:#059669; line-height:1;">✓</span>`
-            : stat.stickerState > 0
-              ? `<img src="${encodeURI(STICKER_IMGS[stat.stickerState])}" alt="${ringLabel}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span style="display:none; font-size:14px;">${stat.stickerState === 2 ? '🟡' : '🔴'}</span>`
-              : `<span style="font-size:13px; font-weight:1000; color:#64748B;">○</span>`;
+          const ringInner = stat.stickerState > 0
+            ? `<img src="${encodeURI(STICKER_IMGS[stat.stickerState])}" alt="${ringLabel}" style="width:86%; height:86%; object-fit:contain; border-radius:50%; display:block;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span style="display:none; font-size:13px; font-weight:1000; color:${stat.stickerState === 3 ? '#059669' : stat.stickerState === 2 ? '#D97706' : '#DC2626'};">${stat.stickerState === 3 ? '✓' : stat.stickerState === 2 ? '◐' : '!'}</span>`
+            : `<span style="font-size:13px; font-weight:1000; color:#64748B; line-height:1;">○</span>`;
 
           posterHtml += `
             <div class="boletin-obj-tile state-${stat.stickerState}">
