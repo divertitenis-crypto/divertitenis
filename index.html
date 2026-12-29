@@ -717,6 +717,61 @@
       color: #92400E;
     }
 
+
+    /* === SECCIÓN PROPIA: GUÍA OFICIAL DIVERTITENIS === */
+    .guia-hero {
+      background: linear-gradient(135deg, #0284C7, #0369A1);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 18px 20px;
+      border-bottom: 5px solid #075985;
+      margin-bottom: 14px;
+    }
+    .guia-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .guia-item-card {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .guia-item-title {
+      font-size: 13px;
+      font-weight: 1000;
+      color: #0F172A;
+      margin-bottom: 4px;
+    }
+    .guia-item-desc {
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      line-height: 1.38;
+    }
+    .guia-rule-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid #E2E8F0;
+      background: #FFFFFF;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #0F172A;
+    }
+    .guia-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 2px solid rgba(15, 23, 42, 0.25);
+    }
+
   </style>
 
 </head>
@@ -760,6 +815,7 @@
     <button class="master-btn" id="btnModeTienda" onclick="setMasterMode('tienda')" style="color: #10B981;">🏪 Tienda</button>
     <button class="master-btn" id="btnModeManual" onclick="setMasterMode('manual')" style="color: #6366F1;">📖 Manual</button>
     <button class="master-btn" id="btnModeAlbum" onclick="setMasterMode('album')" style="color: #EC4899;">🏅 Álbum</button>
+    <button class="master-btn" id="btnModeGuia" onclick="setMasterMode('guia')" style="color: #38BDF8;">📘 Guía</button>
   </div>
 
   <div class="app-container">
@@ -943,6 +999,65 @@
         <div id="albumRewardWrap"></div>
         <div id="albumProgressWrap"></div>
         <div id="albumSectionsWrap"></div>
+      </div>
+    </div>
+
+    <!-- PANTALLA PROPIA: GUÍA OFICIAL DIVERTITENIS -->
+    <div class="screen-content" id="viewGuia" style="display: none;">
+      <div class="card-3d" style="border-color: #38BDF8; border-bottom-color: #0284C7;">
+        <div class="guia-hero">
+          <div style="font-size:11px; font-weight:900; color:#BAE6FD; text-transform:uppercase; letter-spacing:0.6px;">Tablero inicial · Manual rápido para profes y familias</div>
+          <div style="font-size:21px; font-weight:1000; margin-top:4px;">📘 Guía Oficial Divertitenis</div>
+          <div style="font-size:12.5px; font-weight:700; opacity:0.95; margin-top:4px;">Qué hace cada botón, cómo se calculan los porcentajes del Álbum y cuándo se habilitan los avisos por WhatsApp.</div>
+        </div>
+
+        <div class="card-3d" style="margin-bottom:12px;">
+          <div class="card-title" style="text-align:left; color:#0369A1;">1. Botones de la barra superior</div>
+          <div class="guia-grid">
+            <div class="guia-item-card"><div class="guia-item-title">📋 Profe</div><div class="guia-item-desc">Panel principal de trabajo: evalúa habilidades, muestra el Triángulo de Coordinación, Ronda Grupal, racha, cartas y entradas en calor.</div></div>
+            <div class="guia-item-card"><div class="guia-item-title">👨‍👩‍👧 Familia</div><div class="guia-item-desc">Modo de solo lectura para entregar el celular a padres o chicos sin modificar datos ni canjear estrellas.</div></div>
+            <div class="guia-item-card"><div class="guia-item-title">🛡️ Valores</div><div class="guia-item-desc">Escudo de Honor (Respeto, Honestidad, Equipo, Responsabilidad, Esfuerzo e Independencia). Cada nivel suma +5 🌟.</div></div>
+            <div class="guia-item-card"><div class="guia-item-title">🎯 Desafíos</div><div class="guia-item-desc">Configurador de competencia, Batalla Naval por bloques y rankings individual y por casas.</div></div>
+            <div class="guia-item-card"><div class="guia-item-title">🏆 Copa</div><div class="guia-item-desc">Ranking general acumulado por casas (Águilas, Leones, Osos y Dragones).</div></div>
+            <div class="guia-item-card"><div class="guia-item-title">🏪 Tienda</div><div class="guia-item-desc">Canje de estrellas por bienes virtuales, premios físicos y Ruleta de la Suerte.</div></div>
+            <div class="guia-item-card"><div class="guia-item-title">📖 Manual</div><div class="guia-item-desc">Contenidos técnicos por golpe (Drive, Revés, Voleas, Smash y Saque) y niveles del 5 al 1.</div></div>
+            <div class="guia-item-card"><div class="guia-item-title">🏅 Álbum</div><div class="guia-item-desc">Boletín de 23 insignias pretenísticas (Manipulación 7, Proyección 5, Recepción 11) rumbo a la Remera Oficial.</div></div>
+          </div>
+        </div>
+
+        <div class="card-3d" style="margin-bottom:12px;">
+          <div class="card-title" style="text-align:left; color:#0369A1;">2. Botones de cancha y niveles</div>
+          <div class="guia-grid">
+            <div class="guia-item-card"><div class="guia-item-title">⚪🩵🔴🟠🟢🟡 Pelotas</div><div class="guia-item-desc">Cambia la etapa activa de planilla, ejercicios, croquis y cartas según el nivel del grupo.</div></div>
+            <div class="guia-item-card"><div class="guia-item-title">🔥 Entradas en calor</div><div class="guia-item-desc">Banco de activaciones físicas y coordinativas para iniciar la clase.</div></div>
+            <div class="guia-item-card"><div class="guia-item-title">🎾 Ejercicios + Croquis</div><div class="guia-item-desc">Acceso rápido a los ejercicios prácticos y diagramas de cancha de la etapa elegida.</div></div>
+            <div class="guia-item-card"><div class="guia-item-title">🎴 Cartas Extremas</div><div class="guia-item-desc">Mazo, sobres, trueques, duelos y sorteo transparente para variar las reglas del juego.</div></div>
+            <div class="guia-item-card"><div class="guia-item-title">👥 Ronda Grupal</div><div class="guia-item-desc">Evalúa un mismo ejercicio para toda la clase de una sola vez.</div></div>
+            <div class="guia-item-card"><div class="guia-item-title">🔥 Racha</div><div class="guia-item-desc">Registra asistencias seguidas y habilita combos de estrellas.</div></div>
+          </div>
+        </div>
+
+        <div class="card-3d" style="margin-bottom:12px;">
+          <div class="card-title" style="text-align:left; color:#0369A1;">3. Criterio de porcentajes y colores en el Álbum (23 insignias)</div>
+          <p style="font-size:12.5px; font-weight:700; color:#475569; margin-bottom:10px;">
+            Cada escudo se calcula según la cantidad de ejercicios que tiene ese objetivo (por ejemplo, Manipulación 1 tiene 17 ejercicios). El verde solo se otorga al completar el 100% para no frenar la motivación del chico.
+          </p>
+          <div class="guia-rule-row"><span class="guia-dot" style="background:#CBD5E1;"></span><span>Sin iniciar (0%): todavía no hay ejercicios marcados en ese objetivo.</span></div>
+          <div class="guia-rule-row"><span class="guia-dot" style="background:#EF4444;"></span><span>Rojo — "Te falta, esforzate" (&lt; 25%): inicio del recorrido en el bloque.</span></div>
+          <div class="guia-rule-row"><span class="guia-dot" style="background:#F59E0B;"></span><span>Amarillo / Naranja — "Casi la tenés" (25% a 99%): base en marcha, falta cerrar el tramo final.</span></div>
+          <div class="guia-rule-row"><span class="guia-dot" style="background:#10B981;"></span><span>Verde — "¡Bien, la conseguiste!" (100%): objetivo completado en su totalidad.</span></div>
+          <div style="font-size:12px; font-weight:800; color:#0369A1; background:#F0F9FF; border:1.5px solid #BAE6FD; padding:10px 12px; border-radius:12px; margin-top:8px;">
+            Porcentaje general del Álbum: (Insignias verdes reales ÷ 23) × 100.
+          </div>
+        </div>
+
+        <div class="card-3d">
+          <div class="card-title" style="text-align:left; color:#0369A1;">4. Vista previa "Ver cómo queda lleno (23/23)" y WhatsApp</div>
+          <div class="guia-rule-row"><span class="guia-dot" style="background:#F59E0B;"></span><span>Es una muestra motivacional ("la zanahoria") para ver el álbum encendido al 100%.</span></div>
+          <div class="guia-rule-row"><span class="guia-dot" style="background:#0284C7;"></span><span>No guarda ni modifica el progreso real del alumno.</span></div>
+          <div class="guia-rule-row"><span class="guia-dot" style="background:#EF4444;"></span><span>Oculta y bloquea "📲 Avisar Insignia" mientras está activa para evitar avisos falsos por WhatsApp.</span></div>
+          <div class="guia-rule-row"><span class="guia-dot" style="background:#10B981;"></span><span>Los avisos por WhatsApp solo salen desde el progreso real, fuera del Modo Familia y con insignias verdes conseguidas.</span></div>
+        </div>
       </div>
     </div>
 
@@ -2055,16 +2170,9 @@
       if (total > 0 && green === total) {
         stickerState = 3;
       } else if (evaluated > 0) {
-        // Color dominante según el avance real del objetivo
-        const ratioGreen = green / total;
-        const ratioProgress = (green + yellow) / total;
-        if (ratioGreen >= 0.5 || (green > yellow && green >= red && green >= total * 0.35)) {
-          stickerState = 3;
-        } else if (ratioProgress >= 0.35 || yellow >= red) {
-          stickerState = 2;
-        } else {
-          stickerState = 1;
-        }
+        // Ponderación justa por cantidad de ejercicios del bloque: verde=1, amarillo=0.5
+        const scorePct = ((green + yellow * 0.5) / total) * 100;
+        stickerState = scorePct >= 25 ? 2 : 1;
       }
       return { total, green, yellow, red, stickerState };
     }
@@ -3750,6 +3858,12 @@ _"Jugar es lo más serio que hay"_`;
         document.getElementById('progressionStrip').style.display = 'none';
         document.getElementById('viewAlbum').style.display = 'flex';
         renderAlbum();
+      } else if (mode === 'guia') {
+        document.getElementById('btnModeGuia').classList.add('active');
+        document.getElementById('heroBar').style.display = 'none';
+        document.getElementById('masterWarmupBar').style.display = 'none';
+        document.getElementById('progressionStrip').style.display = 'none';
+        document.getElementById('viewGuia').style.display = 'flex';
       }
     }
 
